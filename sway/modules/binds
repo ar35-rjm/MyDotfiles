@@ -16,7 +16,7 @@ set $menu ~/.config/rofi/launchers/type-1/launcher.sh
 # Your preferred browser
 set $browser firefox
 # Your preferred file manager
-set $files nautilus
+set $files nautilus -w
 
 
 ### Key bindings
@@ -141,7 +141,7 @@ set $files nautilus
 #
 # Resizing containers:
 #
-mode "resize" {
+mode "Resize" {
     # left will shrink the containers width
     # right will grow the containers width
     # up will shrink the containers height
@@ -161,7 +161,7 @@ mode "resize" {
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
-bindsym $mod+r mode "resize"
+bindsym $mod+r mode "Resize"
 #
 # Utilities:
 #
