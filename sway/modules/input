@@ -7,7 +7,7 @@
        tap enabled
        tap_button_map lrm
        click_method clickfinger
-       natural_scroll enabled
+       natural_scroll disabled
        middle_emulation enabled
    }
 
