@@ -1,7 +1,16 @@
+#######################
+#---------------------#
+#---- KEYBINDINGS ----#
+#---------------------#
+#######################
+
 ### Variables
-#
+
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
+
+# Alt key
+set $alt Mod1
 
 # Home row direction keys, like vim
 set $left h
@@ -9,14 +18,26 @@ set $down j
 set $up k
 set $right l
 
+
 # Your preferred terminal emulator
 set $term kitty
+
 # Your preferred application launcher
 set $menu ~/.config/rofi/launchers/type-1/launcher.sh
+
 # Your preferred browser
 set $browser firefox
+
 # Your preferred file manager
 set $files nautilus -w
+
+# Your Waybar initialization script
+set $bar ~/.config/waybar/launch.sh
+
+# Your Wallpaper, color and layout setter scripts
+set $layoutset ~/.config/themes/waybar/waybarLayoutSelector.sh
+set $wallset ~/.config/themes/awww/wallpaperSelector.sh
+set $colorset ~/.config/themes/colorSchemes/.colorSelector.sh
 
 
 ### Key bindings
@@ -33,10 +54,20 @@ set $files nautilus -w
     bindsym $mod+d exec $menu
 
     # Start your browser
-    bindsym Mod1+Shift+b exec firefox
+    bindsym $alt+Shift+b exec firefox
 
     # Start your file manager
     bindsym $mod+Shift+e exec $files
+
+    # Reload the waybar
+    bindsym $alt+Shift+W exec $bar
+
+    # Open/Close the notification center
+    bindsym $alt+n exec swaync-client -t -sw
+
+    bindsym $alt+W exec $wallset
+    bindsym $alt+S exec $layoutset
+    bindsym $alt+Shift+C exec $colorset
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
