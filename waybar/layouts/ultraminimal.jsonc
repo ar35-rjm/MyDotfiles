@@ -7,9 +7,10 @@
     "margin-top": 7,
     "height": 24,
     "modules-center": [
+        "sway/mode",
         "clock",
         "cava",
-        "hyprland/workspaces",
+        "sway/workspaces",
         "pulseaudio",
         // "network",
         "tray",
@@ -161,5 +162,19 @@
         "actions": {
             "on-click-right": "mode"
         }
+    },
+    "sway/workspaces": {
+      "format": "{name}",
+      "persistent-workspaces": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+      }
+    },
+    "sway/mode": {
+      "format": " {}",
+      "max-length": 50,
     }
 }

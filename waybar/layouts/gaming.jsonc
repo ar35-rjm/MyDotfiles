@@ -22,7 +22,7 @@
     // "network",
     "pulseaudio",
     "custom/notification",
-    "battery",
+    "battery"
   ],
   "cpu": {
     "interval": 1,
@@ -31,14 +31,14 @@
     "tooltip-format": "Total: {load}",
     "states": {
       "warning": 60,
-      "critical": 85,
-    },
+      "critical": 85
+    }
   },
   "custom/launcher": {
     "format": "",
     "tooltip": true,
     "tooltip-format": "Launch an application",
-    "on-click": "~/.config/rofi/launchers/type-3/launcher.sh",
+    "on-click": "~/.config/rofi/launchers/type-3/launcher.sh"
   },
   "memory": {
     "interval": 1,
@@ -47,8 +47,8 @@
     "on-click": "kitty --class floating_btop -e btop",
     "states": {
       "warning": 60,
-      "critical": 80,
-    },
+      "critical": 80
+    }
   },
   "custom/notification": {
     "tooltip": true,
@@ -61,14 +61,14 @@
       "inhibited-notification": "󰂛",
       "inhibited-none": "󰪑",
       "dnd-inhibited-notification": "󰂛",
-      "dnd-inhibited-none": "󰪑",
+      "dnd-inhibited-none": "󰪑"
     },
     "return-type": "json",
     "exec-if": "which swaync-client",
     "exec": "swaync-client -swb",
     "on-click": "swaync-client -t -sw",
     "on-click-right": "swaync-client -d -sw",
-    "escape": true,
+    "escape": true
   },
   "clock": {
     "interval": 60,
@@ -76,37 +76,37 @@
     "format": "{:%I:%M %p}",
     "on-click-right": "gnome-clocks",
     "format-alt": "{:%Y-%m-%d}",
-    "tooltip-format": "{:%A, %B %d, %Y (%R:%S)}",
+    "tooltip-format": "{:%A, %B %d, %Y (%R:%S)}"
   },
   "hyprland/workspaces": {
     "format": "{name}",
     "persistent-workspaces": {
       "*": [1, 2, 3, 4, 5],
-      "HDMI-A-1": [1],
+      "HDMI-A-1": [1]
     },
     "on-scroll-up": "hyprctl dispatch workspace m-1",
-    "on-scroll-down": "hyprctl dispatch workspace m+1",
+    "on-scroll-down": "hyprctl dispatch workspace m+1"
   },
   "sway/workspaces": {
     "format": "{name}",
     "persistent-workspaces": {
-      "1": ["eDP-1", "HDM1"],
-      "2": ["eDP-1"],
-      "3": ["eDP-1"],
-      "4": ["eDP-1"],
-      "5": ["eDP-1"],
-    },
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    }
   },
   "pulseaudio": {
     "format": "{icon}",
     "format-muted": "",
     "format-icons": {
-      "default": ["", "", "", ""],
+      "default": ["", "", "", ""]
     },
     "tooltip-format": "{volume}%",
     "scroll-step": 5,
     "on-click": "pavucontrol",
-    "max-volume": 200,
+    "max-volume": 200
   },
   "network": {
     "interface": "wlan0",
@@ -122,8 +122,8 @@
     "tooltip-format-alt": "{essid} ({signalStrength}%)",
     "max-length": 50,
     "format-icon": {
-      "default": ["󰤨", "󰤥", "󰤢", "󰤟", "󰤯"],
-    },
+      "default": ["󰤨", "󰤥", "󰤢", "󰤟", "󰤯"]
+    }
   },
   "sway/window": {
     "format": "{title}",
@@ -132,9 +132,9 @@
     "rewrite": {
       "^$": "󰍹",
       "(.*)Google Chrome": "$1",
-      "(.*)@(.*):~": "> $1",
+      "(.*)@(.*):~": "> $1"
     },
-    "max-length": 30,
+    "max-length": 30
   },
   "hyprland/window": {
     "format": "{title}",
@@ -143,22 +143,22 @@
     "rewrite": {
       "^$": "󰍹",
       "(.*)Google Chrome": "$1",
-      "(.*)@(.*):~": "> $1",
+      "(.*)@(.*):~": "> $1"
     },
-    "max-length": 30,
+    "max-length": 30
   },
   "battery": {
     "interval": 30,
     "states": {
       "warning": 30,
-      "critical": 15,
+      "critical": 15
     },
     "format-icons": ["", "", "", "", ""],
     "events": {
       "on-discharging-warning": "notify-send -u normal 'Battery' 'Low Battery'",
       "on-discharging-critical": "notify-send -u critical 'Battery' 'Very Low Battery'",
       "on-charging-100": "notify-send -u normal 'Battery' 'Battery Full!'",
-      "on-charging": "notify-send -u normal 'Battery' 'Battery Charging'",
+      "on-charging": "notify-send -u normal 'Battery' 'Battery Charging'"
       //"on-discharging":"notify-send -u normal 'Battery' 'Battery Discharging'"
     },
     "format": "{icon}",
@@ -181,5 +181,5 @@
   "sway/mode": {
     "format": " {}",
     "max-length": 50,
-  },
+  }
 }
