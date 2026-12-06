@@ -68,6 +68,52 @@ reload_all() {
 current_theme() { basename "$(readlink -f "${LINKS[0]}")"; }
 current_layout() { basename "$(readlink -f "${LINKS[1]}")" .jsonc; }
 
+warn() {
+    printf 'theme.sh: %s\n' "$1" >&2
+    notify-send "Theme" "$1" >/dev/null 2>&1 || true
+}
+
+WALL_DIR=""
+WALL_FILES=()
+collect_wallpapers() {
+    local dir="$1" f
+    WALL_DIR="$dir"
+    WALL_FILES=()
+    [[ -d "$dir" ]] || return 0
+    for f in "$dir"/*; do
+        [[ -f "$f" ]] || continue
+        case "$f" in
+            *.jpg|*.jpeg|*.png|*.webp) WALL_FILES+=("$(basename "$f")") ;;
+        esac
+    done
+}
+
+# Apply a random wallpaper from a theme's own wallpapers only.
+# Themes without wallpapers keep whatever is currently displayed.
+random_wallpaper_for() {
+    local theme="$1" file
+    collect_wallpapers "$THEMES/$theme/wallpapers"
+    ((${#WALL_FILES[@]})) || return 0
+    file="${WALL_FILES[RANDOM % ${#WALL_FILES[@]}]}"
+
+    if ! command -v awww >/dev/null 2>&1; then
+        warn "awww not found; wallpaper not changed"
+        return 1
+    fi
+    if ! pgrep -x awww-daemon >/dev/null 2>&1; then
+        if ! command -v awww-daemon >/dev/null 2>&1; then
+            warn "awww-daemon not found; wallpaper not changed"
+            return 1
+        fi
+        awww-daemon >/dev/null 2>&1 &
+        sleep 0.5
+    fi
+    if ! awww img "$WALL_DIR/$file" --transition-type random --transition-fps 100; then
+        warn "Could not set wallpaper to $file"
+        return 1
+    fi
+}
+
 cmd_init() {
     ensure_pointers
     printf 'color scheme: %s\nwaybar layout: %s\n' "$(current_theme)" "$(current_layout)"
@@ -91,6 +137,9 @@ cmd_colors() {
     fi
     ln -sfn "../themes/colorSchemes/$choice" "${LINKS[0]}"
     printf '%s\n' "$choice" > "$CFG/theme/lastColorScheme"
+    if ! random_wallpaper_for "$choice"; then
+        printf 'theme.sh: continuing without wallpaper change\n' >&2
+    fi
     reload_all
     notify-send "Theme" "Color scheme: $choice" >/dev/null 2>&1 || true
     printf 'color scheme: %s\n' "$choice"
@@ -98,32 +147,19 @@ cmd_colors() {
 
 cmd_wallpaper() {
     ensure_pointers
-    local theme dir choice
+    local theme choice
     theme="$(current_theme)"
-    dir="$THEMES/$theme/wallpapers"
-    local -a files=()
-    local f
-    collect_wallpapers() {
-        files=()
-        for f in "$dir"/*; do
-            [[ -f "$f" ]] || continue
-            case "$f" in
-                *.jpg|*.jpeg|*.png|*.webp) files+=("$(basename "$f")") ;;
-            esac
-        done
-    }
-    collect_wallpapers
-    if ((${#files[@]} == 0)) && [[ -d "$THEMES/.wallpapers" ]]; then
-        dir="$THEMES/.wallpapers"
-        collect_wallpapers
+    collect_wallpapers "$THEMES/$theme/wallpapers"
+    if ((${#WALL_FILES[@]} == 0)) && [[ -d "$THEMES/.wallpapers" ]]; then
+        collect_wallpapers "$THEMES/.wallpapers"
     fi
-    if ((${#files[@]} == 0)); then
-        notify-send "Wallpaper" "No wallpapers found for '$theme'" >/dev/null 2>&1 || true
+    if ((${#WALL_FILES[@]} == 0)); then
+        warn "No wallpapers found for '$theme'"
         return 0
     fi
-    choice="$(pick "$ROFI_WALL" "Wallpaper" "${files[@]}")"
+    choice="$(pick "$ROFI_WALL" "Wallpaper" "${WALL_FILES[@]}")"
     [[ -n "$choice" ]] || return 0
-    awww img "$dir/$choice" --transition-type random --transition-fps 100
+    awww img "$WALL_DIR/$choice" --transition-type random --transition-fps 100
 }
 
 cmd_layout() {
