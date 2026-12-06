@@ -1,3 +1,7 @@
-## Style
+## Style — colors come from the active theme through the shared pointer.
+include ../../theme/current/sway/colors.conf
 
-client.focused #652ea08c #652ea08c #fdfdfd
+client.focused        $bg2 $bg0 $fg $blue $bg4
+client.focused_inactive $bg2 $bg0 $grey1 $bg4
+client.unfocused      $bg2 $bg0 $grey1 $bg4
+client.urgent         $bg2 $bg0 $red  $red

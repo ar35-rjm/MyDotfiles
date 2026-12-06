@@ -56,17 +56,7 @@ pavucontrol.ini
 user-dirs.*
 QtProject.conf
 
-hypr/hyprland/colors/colors.conf
-hypr/hyprland/colors/pallette.txt
-kitty/kitty.conf
-rofi/launchers/type-1/shared/colors.rasi
-rofi/launchers/type-2/shared/colors.rasi
-rofi/launchers/type-3/shared/colors.rasi
-rofi/launchers/type-4/shared/colors.rasi
-rofi/powermenu/type-1/shared/colors.rasi
-rofi/powermenu/type-2/shared/colors.rasi
-rofi/powermenu/type-3/shared/colors.rasi
-rofi/powermenu/type-4/shared/colors.rasi
-themes/colorSchemes/.currentTheme
-waybar/launch.sh
-waybar/styles/colors/color.css
+# Local, mutable pointers — recreated by themes/theme.sh init, never committed.
+theme/
+waybar/current.jsonc
+waybar/current.css

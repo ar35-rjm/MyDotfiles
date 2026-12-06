@@ -1,0 +1,3 @@
+# Defaults used by theme.sh init when no pointer exists yet (or a pointer is broken).
+colorScheme=gruvbox
+waybarLayout=gaming

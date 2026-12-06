@@ -59,44 +59,15 @@ for item in "${DOTFILES_DIR}"/* "${DOTFILES_DIR}"/.*; do
     ln -s "${item}" "${target_path}"
 done
 
-# 2. Inicializar arquivos dinâmicos (ignorados pelo git) caso não existam
-echo -e "\n${BLUE}==> Verificando e inicializando arquivos de configuração dinâmicos...${NC}"
+# 2. Criar os ponteiros locais (não versionados) para tema, wallpaper e layout
+echo -e "\n${BLUE}==> Inicializando ponteiros de tema...${NC}"
 
-DYNAMIC_FILES=(
-    "hypr/hyprland/colors/colors.conf"
-    "hypr/hyprland/colors/pallette.txt"
-    "kitty/kitty.conf"
-    "rofi/launchers/type-1/shared/colors.rasi"
-    "rofi/launchers/type-2/shared/colors.rasi"
-    "rofi/launchers/type-3/shared/colors.rasi"
-    "rofi/launchers/type-4/shared/colors.rasi"
-    "rofi/powermenu/type-1/shared/colors.rasi"
-    "rofi/powermenu/type-2/shared/colors.rasi"
-    "rofi/powermenu/type-3/shared/colors.rasi"
-    "rofi/powermenu/type-4/shared/colors.rasi"
-    "themes/colorSchemes/.currentTheme"
-    "waybar/launch.sh"
-    "waybar/styles/colors/color.css"
-)
-
-for rel_path in "${DYNAMIC_FILES[@]}"; do
-    target_file="${TARGET_DIR}/${rel_path}"
-
-    # Garante que o diretório pai do arquivo exista
-    mkdir -p "$(dirname "${target_file}")"
-
-    if [ ! -f "${target_file}" ]; then
-        echo -e "${YELLOW}[CRIANDO]${NC} Criando arquivo dinâmico inicial: ${rel_path}"
-        touch "${target_file}"
-
-        # Permissão de execução se for um script
-        if [[ "${rel_path}" == *.sh ]]; then
-            chmod +x "${target_file}"
-        fi
-    else
-        echo -e "${BLUE}[OK]${NC} Arquivo dinâmico já existe: ${rel_path}"
-    fi
-done
+if [ -x "${TARGET_DIR}/themes/theme.sh" ]; then
+    "${TARGET_DIR}/themes/theme.sh" init
+else
+    echo -e "${RED}[ERRO]${NC} ${TARGET_DIR}/themes/theme.sh não encontrado ou sem permissão de execução."
+    exit 1
+fi
 
 # Limpeza de diretório de backup vazio
 if [ "$backed_up_count" -eq 0 ]; then
