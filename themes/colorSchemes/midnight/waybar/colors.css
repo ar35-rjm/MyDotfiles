@@ -1,1 +1,17 @@
-@import "custom/oneDark.css";
+/* midnight — generated from themes/palettes/midnight.pal; do not edit by hand */
+@define-color bg0 #000000;
+@define-color bg1 #080808;
+@define-color bg2 #121212;
+@define-color bg3 #1c1c1c;
+@define-color bg4 #262626;
+@define-color blue #4d9fff;
+@define-color orange #ff9e5e;
+@define-color yellow #f5d76e;
+@define-color green #4ade80;
+@define-color aqua #4dd0e1;
+@define-color red #ff5c7c;
+@define-color purple #b388ff;
+@define-color grey0 #333333;
+@define-color grey1 #444444;
+@define-color grey2 #666666;
+@define-color fg #eeeeee;

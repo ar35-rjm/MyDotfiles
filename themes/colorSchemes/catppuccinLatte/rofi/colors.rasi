@@ -1,0 +1,9 @@
+/* catppuccinLatte — generated from themes/palettes/catppuccinLatte.pal; do not edit by hand */
+* {
+    background:     #eff1f5FF;
+    background-alt: #ccd0daFF;
+    foreground:     #4c4f69FF;
+    selected:       #1e66f5FF;
+    active:         #40a02bFF;
+    urgent:         #d20f39FF;
+}

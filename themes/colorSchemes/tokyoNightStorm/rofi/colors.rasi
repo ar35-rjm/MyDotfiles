@@ -1,0 +1,9 @@
+/* tokyoNightStorm — generated from themes/palettes/tokyoNightStorm.pal; do not edit by hand */
+* {
+    background:     #24283bFF;
+    background-alt: #292e42FF;
+    foreground:     #c0caf5FF;
+    selected:       #7aa2f7FF;
+    active:         #9ece6aFF;
+    urgent:         #f7768eFF;
+}

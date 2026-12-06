@@ -1,0 +1,9 @@
+/* nord — generated from themes/palettes/nord.pal; do not edit by hand */
+* {
+    background:     #2e3440FF;
+    background-alt: #434c5eFF;
+    foreground:     #eceff4FF;
+    selected:       #81a1c1FF;
+    active:         #a3be8cFF;
+    urgent:         #bf616aFF;
+}

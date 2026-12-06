@@ -1,0 +1,9 @@
+/* oneLight — generated from themes/palettes/oneLight.pal; do not edit by hand */
+* {
+    background:     #fafafaFF;
+    background-alt: #e5e5e5FF;
+    foreground:     #383a42FF;
+    selected:       #4078f2FF;
+    active:         #50a14fFF;
+    urgent:         #e45649FF;
+}

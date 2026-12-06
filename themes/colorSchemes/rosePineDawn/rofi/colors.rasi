@@ -1,0 +1,9 @@
+/* rosePineDawn — generated from themes/palettes/rosePineDawn.pal; do not edit by hand */
+* {
+    background:     #faf4edFF;
+    background-alt: #f2e9e1FF;
+    foreground:     #575279FF;
+    selected:       #286983FF;
+    active:         #56949fFF;
+    urgent:         #b4637aFF;
+}

@@ -1,0 +1,9 @@
+/* synthwave84 — generated from themes/palettes/synthwave84.pal; do not edit by hand */
+* {
+    background:     #241b2fFF;
+    background-alt: #3b2a50FF;
+    foreground:     #f8f8f2FF;
+    selected:       #bd93f9FF;
+    active:         #50fa7bFF;
+    urgent:         #fe4b87FF;
+}

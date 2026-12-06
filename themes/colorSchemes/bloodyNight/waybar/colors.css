@@ -1,1 +1,17 @@
-@import "custom/bloodyNight.css";
+/* bloodyNight — generated from themes/palettes/bloodyNight.pal; do not edit by hand */
+@define-color bg0 #0a0a0a;
+@define-color bg1 #121212;
+@define-color bg2 #1a1a1a;
+@define-color bg3 #242424;
+@define-color bg4 #2d2d2d;
+@define-color blue #295a8a;
+@define-color orange #962702;
+@define-color yellow #9c6b00;
+@define-color green #2e7d4f;
+@define-color aqua #388e9d;
+@define-color red #bc0000;
+@define-color purple #5a2554;
+@define-color grey0 #3a3a3a;
+@define-color grey1 #555555;
+@define-color grey2 #777777;
+@define-color fg #d1d1d1;

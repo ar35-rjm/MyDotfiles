@@ -1,0 +1,9 @@
+/* arc — generated from themes/palettes/arc.pal; do not edit by hand */
+* {
+    background:     #2f343fFF;
+    background-alt: #404552FF;
+    foreground:     #d3dae3FF;
+    selected:       #5294e2FF;
+    active:         #2ecc71FF;
+    urgent:         #e74c3cFF;
+}

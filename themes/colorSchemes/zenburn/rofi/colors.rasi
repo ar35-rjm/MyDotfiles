@@ -1,0 +1,9 @@
+/* zenburn — generated from themes/palettes/zenburn.pal; do not edit by hand */
+* {
+    background:     #3f3f3fFF;
+    background-alt: #5a5a5aFF;
+    foreground:     #dcdcccFF;
+    selected:       #8cd0d3FF;
+    active:         #7f9f7fFF;
+    urgent:         #dca3a3FF;
+}

@@ -1,0 +1,9 @@
+/* cyberpunk — generated from themes/palettes/cyberpunk.pal; do not edit by hand */
+* {
+    background:     #101116FF;
+    background-alt: #212335FF;
+    foreground:     #f5f5f5FF;
+    selected:       #00b8ffFF;
+    active:         #00ff9fFF;
+    urgent:         #ff0055FF;
+}

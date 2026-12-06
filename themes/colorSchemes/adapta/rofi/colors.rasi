@@ -1,0 +1,9 @@
+/* adapta — generated from themes/palettes/adapta.pal; do not edit by hand */
+* {
+    background:     #222d32FF;
+    background-alt: #37474fFF;
+    foreground:     #cfd8dcFF;
+    selected:       #00bcd4FF;
+    active:         #4caf50FF;
+    urgent:         #f44336FF;
+}

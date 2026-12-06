@@ -1,0 +1,9 @@
+/* oneDark — generated from themes/palettes/oneDark.pal; do not edit by hand */
+* {
+    background:     #282c34FF;
+    background-alt: #2c313aFF;
+    foreground:     #abb2bfFF;
+    selected:       #61afefFF;
+    active:         #98c379FF;
+    urgent:         #e08c75FF;
+}

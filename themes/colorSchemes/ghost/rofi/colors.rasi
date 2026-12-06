@@ -1,0 +1,9 @@
+/* ghost — generated from themes/palettes/ghost.pal; do not edit by hand */
+* {
+    background:     #121212FF;
+    background-alt: #242424FF;
+    foreground:     #cfcfcfFF;
+    selected:       #708090FF;
+    active:         #556b2fFF;
+    urgent:         #8b0000FF;
+}

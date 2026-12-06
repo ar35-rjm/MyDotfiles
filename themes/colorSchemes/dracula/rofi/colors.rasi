@@ -1,0 +1,9 @@
+/* dracula — generated from themes/palettes/dracula.pal; do not edit by hand */
+* {
+    background:     #282a36FF;
+    background-alt: #414458FF;
+    foreground:     #f8f8f2FF;
+    selected:       #bd93f9FF;
+    active:         #50fa7bFF;
+    urgent:         #ff5555FF;
+}

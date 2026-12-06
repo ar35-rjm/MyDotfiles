@@ -1,0 +1,9 @@
+/* ayuDark — generated from themes/palettes/ayuDark.pal; do not edit by hand */
+* {
+    background:     #0a0e14FF;
+    background-alt: #1d2430FF;
+    foreground:     #b3b1adFF;
+    selected:       #59c2ffFF;
+    active:         #95e6cbFF;
+    urgent:         #f07178FF;
+}

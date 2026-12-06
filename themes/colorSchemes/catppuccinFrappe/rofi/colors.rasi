@@ -1,0 +1,9 @@
+/* catppuccinFrappe — generated from themes/palettes/catppuccinFrappe.pal; do not edit by hand */
+* {
+    background:     #303446FF;
+    background-alt: #414581FF;
+    foreground:     #c6d0f5FF;
+    selected:       #8caaeeFF;
+    active:         #a6d189FF;
+    urgent:         #e78284FF;
+}

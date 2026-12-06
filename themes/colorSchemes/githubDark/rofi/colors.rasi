@@ -1,0 +1,9 @@
+/* githubDark — generated from themes/palettes/githubDark.pal; do not edit by hand */
+* {
+    background:     #0d1117FF;
+    background-alt: #21262dFF;
+    foreground:     #c9d1d9FF;
+    selected:       #58a6ffFF;
+    active:         #3fb950FF;
+    urgent:         #f85149FF;
+}

@@ -1,0 +1,9 @@
+/* nightfox — generated from themes/palettes/nightfox.pal; do not edit by hand */
+* {
+    background:     #192236FF;
+    background-alt: #28364fFF;
+    foreground:     #e4eaf2FF;
+    selected:       #60a5faFF;
+    active:         #8ece7fFF;
+    urgent:         #ee5d6cFF;
+}

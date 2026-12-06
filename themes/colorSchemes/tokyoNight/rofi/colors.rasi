@@ -1,18 +1,9 @@
-/**
- *
- * Author : Aditya Shakya (adi1090x)
- * Github : @adi1090x
- * 
- * Colors
- *
- * Available Colors Schemes
- *
- * adapta    catppuccin    everforest    navy       paper
- * arc       cyberpunk     gruvbox       nord       solarized
- * black     dracula       lovelace      onedark    yousai
- *
- **/
-
-/* Import color-scheme from `colors` directory */
-
-@import "~/.config/rofi/colors/black.rasi"
+/* tokyoNight — generated from themes/palettes/tokyoNight.pal; do not edit by hand */
+* {
+    background:     #1a1b26FF;
+    background-alt: #2f3549FF;
+    foreground:     #c0caf5FF;
+    selected:       #7aa2f7FF;
+    active:         #9ece6aFF;
+    urgent:         #f7768eFF;
+}
