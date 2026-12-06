@@ -31,7 +31,7 @@ if [ -n "$choice" ]; then
     cat "$NEW_LOCATION/rofi/colors.rasi" > "$HOME/.config/rofi/launchers/type-2/shared/colors.rasi"
     cat "$NEW_LOCATION/rofi/colors.rasi" > "$HOME/.config/rofi/launchers/type-3/shared/colors.rasi"
     cat "$NEW_LOCATION/rofi/colors.rasi" > "$HOME/.config/rofi/launchers/type-4/shared/colors.rasi"
-    #/home/roger/.config/rofi/powermenu/type-1/shared/colors.rasi
+    #$HOME/.config/rofi/powermenu/type-1/shared/colors.rasi
     #Waybar
     cat "$NEW_LOCATION/waybar/colors.css" > "$HOME/.config/waybar/styles/colors/colors.css"
     $HOME/.config/waybar/launch.sh
