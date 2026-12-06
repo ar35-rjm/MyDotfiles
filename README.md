@@ -20,3 +20,4 @@ The instalations of the dotfiles is pretty simple
 The installation script works by keeping the already existing config files on a backup folder and replace them with this dotfiles.
 
 ## Window Managers
+I use hyprland and sway
