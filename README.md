@@ -17,5 +17,6 @@ The instalations of the dotfiles is pretty simple
   ./installation.sh
 ```
 
-The installation script works by keeping the already existing config files on a backup folder and replace them with this dotfiles
+The installation script works by keeping the already existing config files on a backup folder and replace them with this dotfiles.
 
+## Window Managers
