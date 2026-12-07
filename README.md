@@ -70,5 +70,4 @@ Wallpapers live in `themes/colorSchemes/<theme>/wallpapers/`; themes without the
 
 ## Notes
 
-- Rofi's `@import` statements must **not** have a trailing semicolon — rofi's `-theme` parser rejects it.
 - `hypr/hyprland/style.lua` still hardcodes its border-gradient colors; they are not theme-driven.
