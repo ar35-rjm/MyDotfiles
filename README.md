@@ -19,7 +19,7 @@ Arch Linux rice for **Hyprland** and **Sway**, with a single theme manager share
 
 <!--### Hyprland-->
 ### Sway
-![Desktop](screenshots/sway/desktop)
+![Desktop](screenshots/sway/desktop.png)
 ![Rofi launcher](screenshots/sway/rofi.png)
 
 
