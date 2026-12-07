@@ -15,7 +15,13 @@ Arch Linux rice for **Hyprland** and **Sway**, with a single theme manager share
 
 <!-- SCREENSHOTS END -->
 
-Suggested filenames: `desktop.png`, `rofi.png`, `waybar.png`, `hyprlock.png`.
+<!--Suggested filenames: `desktop.png`, `rofi.png`, `waybar.png`, `hyprlock.png`.-->
+
+<!--### Hyprland-->
+### Sway
+![Desktop](screenshots/sway/desktop)
+![Rofi launcher](screenshots/sway/rofi.png)
+
 
 ## Installation
 
