@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Generate the four app-specific color files for every theme from themes/palettes/<name>.pal.
+# Generate the app-specific color files for every theme from themes/palettes/<name>.pal.
 # This is the only place palette values are authored; the generated files are disposable.
 set -euo pipefail
 
 BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SPEC_DIR="$BASE/palettes"
 OUT_DIR="$BASE/colorSchemes"
+BAT_TEMPLATE="$BASE/templates/Custom.tmTheme"
 KEYS=(bg0 bg1 bg2 bg3 bg4 blue orange yellow green aqua red purple grey0 grey1 grey2 fg)
 
 shopt -s nullglob
@@ -37,7 +38,7 @@ for spec in "${specs[@]}"; do
     done
 
     dir="$OUT_DIR/$name"
-    mkdir -p "$dir/hypr" "$dir/kitty" "$dir/waybar" "$dir/rofi" "$dir/sway"
+    mkdir -p "$dir/hypr" "$dir/kitty" "$dir/waybar" "$dir/rofi" "$dir/sway" "$dir/bat"
 
     # Hyprland / hyprlock variables. Greys get an alpha channel, like the original palettes.
     {
@@ -106,6 +107,23 @@ for spec in "${specs[@]}"; do
             printf 'set $%s #%s\n' "$key" "${C[$key]}"
         done
     } > "$dir/sway/colors.conf"
+
+    # Bat: recolor the tracked Custom.tmTheme template with this palette.
+    # The mapping keeps the template's syntax scopes and font styles intact.
+    sed \
+        -e "s/#282A36/#${C[bg0]^^}/g" \
+        -e "s/#97979B/#${C[grey1]^^}/g" \
+        -e "s/#F8F8F2/#${C[fg]^^}/g" \
+        -e "s/#686868/#${C[grey0]^^}/g" \
+        -e "s/#000000/#${C[bg1]^^}/g" \
+        -e "s/#57C7FF/#${C[blue]^^}/g" \
+        -e "s/#F3F99D/#${C[yellow]^^}/g" \
+        -e "s/#F1F1F0/#${C[fg]^^}/g" \
+        -e "s/#5AF78E/#${C[green]^^}/g" \
+        -e "s/#FF5C57/#${C[red]^^}/g" \
+        -e "s/#9AEDFE/#${C[aqua]^^}/g" \
+        -e "s/#FF6AC1/#${C[purple]^^}/g" \
+        "$BAT_TEMPLATE" > "$dir/bat/Custom.tmTheme"
 
     unset C
 done

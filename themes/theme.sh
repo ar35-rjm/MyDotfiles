@@ -48,6 +48,13 @@ ensure_pointers() {
     if [[ ! -e "${LINKS[2]}" ]]; then
         ln -sfn "styles/$layout.jsonc.css" "${LINKS[2]}"
     fi
+
+    # Bat's Custom theme follows the active palette through the same pointer.
+    local bat_link="$CFG/bat/themes/Custom.tmTheme"
+    if [[ ! -e "$bat_link" ]]; then
+        mkdir -p "$(dirname "$bat_link")"
+        ln -sfn ../../theme/current/bat/Custom.tmTheme "$bat_link"
+    fi
 }
 
 pick() {
@@ -140,7 +147,14 @@ cmd_colors() {
     if ! random_wallpaper_for "$choice"; then
         printf 'theme.sh: continuing without wallpaper change\n' >&2
     fi
+    # bat caches its themes, so refresh the cache after the pointer changes.
+    if command -v bat >/dev/null 2>&1; then
+        bat cache --build >/dev/null 2>&1 || warn "bat cache rebuild failed"
+    fi
     reload_all
+    if [[ "$XDG_CURRENT_DESKTOP" == *"sway"* ]]; then
+	    swaymsg reload
+    fi
     notify-send "Theme" "Color scheme: $choice" >/dev/null 2>&1 || true
     printf 'color scheme: %s\n' "$choice"
 }
