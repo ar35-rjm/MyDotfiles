@@ -38,6 +38,7 @@ configuration {
 	drun-url-launcher: "xdg-open";
 	drun-use-desktop-cache: false;
 	drun-reload-desktop-cache: false;
+
 	drun {
 		/** Parse user desktop files. */
 		parse-user:   true;
@@ -62,6 +63,7 @@ configuration {
 	window-thumbnail: false;
 
 	/*---------- Combi settings ----------*/
+	
 /*	combi-modi: "window,run";*/
 /*	combi-hide-mode-prefix: false;*/
 /*	combi-display-format: "{mode} {text}";*/
@@ -88,10 +90,12 @@ configuration {
 	threads: 0;
 	click-to-exit: true;
 /*	ignored-prefixes: "";*/
+
 /*	pid: "/run/user/1000/rofi.pid";*/
 
 	/*---------- File browser settings ----------*/
     filebrowser {
+
 /*	  directory: "/home";*/
       directories-first: true;
       sorting-method:    "name";
