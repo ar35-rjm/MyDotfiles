@@ -1,0 +1,77 @@
+/* Base for the full, simple and smooth layouts: a clean slate, tooltips and tray menus.
+ *
+ * Text is always @fg on @bg0 (or @bg0 on a solid shape), the pairs that stay readable in every
+ * color scheme. Accent colors are too faint for text in some schemes, so they only fill shapes. */
+@import "colors/colors.css";
+
+/* Solid fills that carry @bg0 text. The share of @fg lifts accents that sit too close to @bg0. */
+@define-color accent mix(@blue, @fg, 0.35);
+@define-color warn mix(@yellow, @fg, 0.45);
+@define-color alert mix(@red, @fg, 0.45);
+/* Text for things that are empty, muted or off. */
+@define-color dim alpha(@fg, 0.65);
+
+* {
+    all: unset;
+}
+
+window#waybar,
+tooltip,
+#tray menu {
+    font: 600 13px "JetBrainsMono Nerd Font Propo";
+    color: @fg;
+}
+
+/* Icon themes for dark desktops draw near-white icons, which vanish on a light bar. This outlines
+ * them in a darker shade of the bar, which cannot be seen on dark bars. */
+@define-color outline shade(@bg0, 0.45);
+#tray image,
+#window image {
+    -gtk-icon-shadow: 1px 0 @outline, -1px 0 @outline, 0 1px @outline, 0 -1px @outline;
+}
+
+/* Not quite opaque on purpose: GTK paints the corners of fully opaque popups black. */
+tooltip,
+#tray menu {
+    background: alpha(@bg0, 0.98);
+    border: 1px solid alpha(@fg, 0.2);
+    border-radius: 10px;
+}
+tooltip label {
+    padding: 4px 6px;
+    font-weight: 500;
+}
+
+#tray menu {
+    padding: 4px;
+}
+#tray menuitem {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+#tray menuitem:hover {
+    background: alpha(@fg, 0.12);
+}
+#tray menuitem:disabled {
+    color: @dim;
+}
+#tray menu check:checked,
+#tray menu radio:checked,
+#tray menu arrow {
+    min-width: 14px;
+    min-height: 14px;
+}
+#tray menu check:checked,
+#tray menu radio:checked {
+    margin-right: 8px;
+    -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+#tray menu arrow {
+    margin-left: 12px;
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+}
+#tray menu separator {
+    min-height: 1px;
+    margin: 4px 6px;
+    background: alpha(@fg, 0.15);
+}

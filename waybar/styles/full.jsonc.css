@@ -1,223 +1,139 @@
-@import 'colors/colors.css';
-
-* {
-    border: none;
-    border-radius: 0px;
-
-    font-family: Arial, Helvetica, 'JetBrainsMono Nerd Font Propo', sans-serif;
-    font-size: 13px;
-    font-weight: bold;
-
-    min-height: 0;
-    padding: 0;
-    margin: 0;
-}
+@import "shared.css";
 
 window#waybar {
-    background: transparent;
-}
-
-tooltip {
     background: @bg0;
-    border: 1px solid @bg3;
-    border-radius: 12px;
+    border-bottom: 1px solid alpha(@fg, 0.15);
 }
 
-toolip label {
-    color: @fg;
-    padding: 6px;
+/* --- Left: launcher in the screen corner, workspaces, window title --- */
+#custom-launcher {
+    padding: 0 14px;
+    background: @accent;
+    color: @bg0;
+    font-size: 16px;
+    transition: background-color 150ms;
 }
-
-
-#workspaces {
-    background-color: @bg0;
-    padding: 3px 3px;
-    margin: 0 0 0 12px;
-    border-radius: 18px;
-    border: 1px solid @red;
-    color: @fg;
+#custom-launcher:hover {
+    background: @fg;
 }
 
 #workspaces button {
-    padding: 0 1px;
-    margin: 0 3px;
-    border-radius: 50px;
-    color: transparent;
-    background: @bg1;
-    transition: all .3s ease-in-out;
-    font-size: 12px;
-    min-width: 22px;
-    box-shadow: none;
-    text-shadow: none;
-    border: none;
+    min-width: 30px;
+    background: image(@blue) no-repeat bottom / 0 3px;
+    transition: background-size 200ms ease-out, background-color 150ms;
 }
-
-#workspaces button.active {
-    background-color: @red;
-    color: @bg0;
-    min-width: 50px;
-    transition: all .3s ease-in-out;
+#workspaces button.empty {
+    color: @dim;
 }
-
-#workspaces button.active:hover {
-    color: currentColor;
-}
-
 #workspaces button:hover {
-    color: @red;
-    border-radius: 16px;
-    min-width: 50px;
-    background-size: 400% 400%;
+    background-color: alpha(@fg, 0.12);
 }
-
+/* On screen, but on the monitor without focus. */
+#workspaces button.visible {
+    color: @fg;
+    background-image: image(alpha(@fg, 0.4));
+    background-size: 100% 3px;
+}
+#workspaces button.focused,
+#workspaces button.active {
+    background-image: image(@blue);
+    background-size: 100% 3px;
+    background-color: alpha(@blue, 0.2);
+    color: @fg;
+    font-weight: 800;
+}
 #workspaces button.urgent {
-    background-color: @yellow;
+    background-color: @alert;
     color: @bg0;
-    border-radius: 16px;
-    min-width: 50px;
-    background-size: 400% 400%;
-    transition: all .3s ease-in-out;
 }
 
-#clock,
-#custom-launcher,
-#battery,
-#pulseaudio,
-#custom-notification,
-#network,
-#cpu,
-#custom-powermenu,
-#memory,
-#tray,
-#window,
-#bluetooth {
-    background-color: @bg0;
-    padding: 0 15px 0 15px;
-    margin: 0 0 0 12px;
-    border-radius: 50px;
-    border: 1px solid currentColor;
-    transition: all .3s ease-in-out;
-}
-
-#tray {
-    color: @blue;
-}
-
-#custom-powermenu {
-    color: @fg;
-    margin: 0 5px 0 5px;
-}
-
-#battery {
-    color: @green;
-    margin: 0 5px 0 5px;
-
-}
-
-#battery.charging,
-#battery.plugged {
-    color: @fg;
-
-}
-
-#battery.warning {
-    color: @yellow;
-}
-
-#battery.critical {
-    color: @red;
-}
-
-#clock {
-    color: @red;
-}
-
-#custom-notification {
-    color: @fg;
-}
-
-#pulseaudio {
-    color: @yellow;
-}
-
-#network {
-    color: @purple;
-}
-
-#cpu,
-#memory {
-    color: @aqua;
-}
-
-#custom-launcher {
-    color: @red;
+#mode {
+    padding: 0 12px;
+    background: @warn;
+    color: @bg0;
 }
 
 #window {
-    color: @orange;
+    margin-left: 14px;
 }
 
-#bluetooth {
-    color: @grey2;
+/* --- Right --- */
+#tray {
+    margin: 0 9px;
 }
-
-#custom-notification:hover {
-    background-color: @fg;
+#network,
+#pulseaudio,
+#cpu,
+#memory,
+#battery,
+#custom-notification,
+#custom-powermenu {
+    padding: 4px 9px 3px;
+    transition: background-color 150ms, background-size 400ms ease-out;
 }
-
-#battery:hover {
-    background-color: @green;
+#custom-notification,
+#custom-powermenu {
+    padding: 0 11px;
+    font-size: 16px;
 }
-
-#bluetooth:hover {
-    background-color: @grey2;
-}
-
-#battery.charging:hover,
-#battery.plugged:hover {
-    background-color: @fg;
-}
-
-#battery.warning:hover {
-    background-color: @yellow;
-}
-
-#battery.critical:hover {
-    background-color: @red;
-}
-
-#clock:hover,
-#custom-launcher:hover {
-    background-color: @red;
-}
-
-#pulseaudio:hover {
-    background-color: @yellow;
-}
-
-#network:hover {
-    background-color: @purple;
-}
-
-#cpu:hover,
-#memory:hover {
-    background-color: @aqua;
-}
-
-#window:hover {
-    background-color: @orange;
-}
-
-#clock:hover,
-#custom-launcher:hover,
-#battery:hover,
-#pulseaudio:hover,
 #network:hover,
+#pulseaudio:hover,
 #cpu:hover,
 #memory:hover,
-#window:hover,
-#bluetooth:hover,
-#custom-notification:hover {
+#battery:hover,
+#custom-notification:hover,
+#custom-powermenu:hover {
+    background-color: alpha(@fg, 0.12);
+}
+
+/* The gauges: a colored line over a faint track, as long as the text above it. */
+#pulseaudio,
+#cpu,
+#memory,
+#battery {
+    background-origin: content-box;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+}
+#pulseaudio { background-image: image(@yellow), image(alpha(@fg, 0.18)); }
+#cpu        { background-image: image(@aqua), image(alpha(@fg, 0.18)); }
+#memory     { background-image: image(@purple), image(alpha(@fg, 0.18)); }
+#battery    { background-image: image(@green), image(alpha(@fg, 0.18)); }
+
+label { background-size: 0% 3px, 100% 3px; }
+.p10  { background-size: 10% 3px, 100% 3px; }
+.p20  { background-size: 20% 3px, 100% 3px; }
+.p30  { background-size: 30% 3px, 100% 3px; }
+.p40  { background-size: 40% 3px, 100% 3px; }
+.p50  { background-size: 50% 3px, 100% 3px; }
+.p60  { background-size: 60% 3px, 100% 3px; }
+.p70  { background-size: 70% 3px, 100% 3px; }
+.p80  { background-size: 80% 3px, 100% 3px; }
+.p90  { background-size: 90% 3px, 100% 3px; }
+.p100 { background-size: 100% 3px, 100% 3px; }
+
+/* The "warning" and "critical" states stand for these lengths. */
+#cpu.warning, #memory.warning { background-size: 70% 3px, 100% 3px; }
+#cpu.critical, #memory.critical { background-size: 95% 3px, 100% 3px; }
+#battery.warning { background-size: 25% 3px, 100% 3px; }
+#battery.critical { background-size: 10% 3px, 100% 3px; }
+
+#pulseaudio.muted {
+    color: @dim;
+    background-image: image(alpha(@fg, 0.4)), image(alpha(@fg, 0.18));
+}
+#battery.warning.discharging {
+    background-color: @warn;
+    background-image: image(@bg0), image(alpha(@bg0, 0.3));
     color: @bg0;
-    transition: all 0.2s ease;
+}
+/* Short CPU spikes are normal, so they only color the line. */
+#cpu.critical {
+    background-image: image(@red), image(alpha(@fg, 0.18));
+}
+#memory.critical,
+#battery.critical.discharging {
+    background-color: @alert;
+    background-image: image(@bg0), image(alpha(@bg0, 0.3));
+    color: @bg0;
 }

@@ -1,221 +1,142 @@
-@import 'colors/colors.css';
+@import "shared.css";
 
-* {
-    border: none;
-    border-radius: 0px;
+/* Here the accent is a gradient. Purple gets more @fg because it is the faintest accent. */
+@define-color accent_a @accent;
+@define-color accent_b mix(@purple, @fg, 0.45);
 
-    font-family: Arial, Helvetica, 'JetBrainsMono Nerd Font Propo', sans-serif;
-    font-size: 13px;
-    font-weight: bold;
-
-    min-height: 0;
-    padding: 0;
-    margin: 0;
-}
-
-window#waybar {
-    background: transparent;
-}
-
+window#waybar,
 tooltip {
-    background: @bg0;
-    border: 1px solid @bg3;
-    border-radius: 12px;
+    font-family: "Adwaita Sans", "JetBrainsMono Nerd Font Propo";
+    font-feature-settings: "tnum";
 }
 
-toolip label {
-    color: @fg;
-    padding: 6px;
-}
-
-
-#workspaces {
-    background-color: @bg0;
-    padding: 3px 3px;
-    margin: 0 0 0 12px;
-    border-radius: 18px;
-    border: 1px solid @red;
-    color: @fg;
-}
-
-#workspaces button {
-    padding: 0 1px;
-    margin: 0 3px;
-    border-radius: 50px;
-    color: transparent;
-    background: @bg1;
-    transition: all .3s ease-in-out;
-    font-size: 12px;
-    min-width: 22px;
-    box-shadow: none;
-    text-shadow: none;
-    border: none;
-}
-
-#workspaces button.active {
-    background-color: @red;
-    color: @bg0;
-    min-width: 50px;
-    transition: all .3s ease-in-out;
-}
-
-#workspaces button.active:hover {
-    color: currentColor;
-}
-
-#workspaces button:hover {
-    color: @red;
-    border-radius: 16px;
-    min-width: 50px;
-    background-size: 400% 400%;
-}
-
-#workspaces button.urgent {
-    background-color: @yellow;
-    color: @bg0;
-    border-radius: 16px;
-    min-width: 50px;
-    background-size: 400% 400%;
-    transition: all .3s ease-in-out;
-}
-
-#clock,
-#custom-launcher,
-#battery,
-#pulseaudio,
-#custom-notification,
-#network,
-#cpu,
-#memory,
-#window,
-#bluetooth,
-#custom-powermenu {
-    background-color: @bg0;
-    padding: 0 15px 0 15px;
-    margin: 0 0 0 12px;
-    border-radius: 50px;
-    border: 1px solid currentColor;
-    transition: all .3s ease-in-out;
-}
-
-#battery {
-    color: @green;
-}
-
-#battery.charging,
-#battery.plugged {
-    color: @fg;
-
-}
-
-#battery.warning {
-    color: @yellow;
-}
-
-#battery.critical {
-    color: @red;
+window#waybar > box {
+    margin: 7px 10px 0;
+    min-height: 34px;
+    border-radius: 17px;
+    background: linear-gradient(to right, mix(@bg0, @blue, 0.16), @bg0 35%, @bg0 65%, mix(@bg0, @purple, 0.16));
 }
 
 #clock {
-    color: @red;
-    margin: 0;
+    margin: 4px;
+    padding: 0 14px;
+    border-radius: 13px;
+    background: linear-gradient(to right, @accent_a, @accent_b);
+    color: @bg0;
+    font-weight: 800;
 }
-
-#custom-notification {
-    color: @fg;
-}
-
-#pulseaudio {
-    color: @yellow;
-}
-
-#network {
-    color: @purple;
-}
-
-#cpu,
-#memory {
-    color: @aqua;
-}
-
-#custom-launcher {
-    color: @red;
-}
-
 #window {
-    color: @orange;
+    margin-left: 10px;
 }
 
-#bluetooth {
-    color: @grey2;
+/* --- Workspace beads: dots, of which the current one stretches into a numbered pill --- */
+#workspaces button {
+    min-width: 8px;
+    min-height: 8px;
+    margin: 13px 4px;
+    border-radius: 9px;
+    background: alpha(@fg, 0.7);
+    color: transparent;
+    font-size: 1px;
+    transition: min-width 250ms ease-out, margin 250ms ease-out, background-color 200ms;
+}
+#workspaces button.empty {
+    background: alpha(@fg, 0.35);
+}
+/* On screen, but on the monitor without focus. */
+#workspaces button.visible {
+    min-width: 16px;
+    background: alpha(@fg, 0.7);
+}
+#workspaces button:hover {
+    min-width: 16px;
+    background: @accent_a;
+}
+#workspaces button.focused,
+#workspaces button.active {
+    min-width: 34px;
+    margin: 8px 4px;
+    background: linear-gradient(to right, @accent_a, @accent_b);
+    color: @bg0;
+    font-size: 11px;
+    font-weight: 800;
+}
+#workspaces button.urgent {
+    min-width: 16px;
+    background: @alert;
 }
 
+#mode {
+    margin: 4px 0;
+    padding: 0 12px;
+    border-radius: 13px;
+    background: @warn;
+    color: @bg0;
+}
+
+/* --- Right --- */
+#pulseaudio,
+#network,
+#bluetooth,
+#cpu,
+#battery,
+#custom-notification,
 #custom-powermenu {
-    color: @fg;
+    margin: 4px 1px;
+    padding: 0 10px;
+    border-radius: 13px;
+    transition: background-color 200ms;
 }
-
-#custom-notification:hover {
-    background-color: @fg;
+#custom-notification,
+#custom-powermenu {
+    font-size: 15px;
 }
-
-#battery:hover {
-    background-color: @green;
+#custom-powermenu {
+    margin-right: 4px;
 }
-
-#bluetooth:hover {
-    background-color: @grey2;
-}
-
-#battery.charging:hover,
-#battery.plugged:hover {
-    background-color: @fg;
-}
-
-#battery.warning:hover {
-    background-color: @yellow;
-}
-
-#battery.critical:hover {
-    background-color: @red;
-}
-
-#clock:hover,
-#custom-launcher:hover {
-    background-color: @red;
-}
-
-#pulseaudio:hover {
-    background-color: @yellow;
-}
-
-#network:hover {
-    background-color: @purple;
-}
-
-#cpu:hover,
-#memory:hover {
-    background-color: @aqua;
-}
-
-#window:hover {
-    background-color: @orange;
-}
-
-#custom-powermenu:hover {
-    background: @fg;
-}
-
-#clock:hover,
-#custom-launcher:hover,
-#battery:hover,
 #pulseaudio:hover,
 #network:hover,
-#cpu:hover,
-#memory:hover,
-#window:hover,
 #bluetooth:hover,
+#cpu:hover,
+#battery:hover,
 #custom-notification:hover,
 #custom-powermenu:hover {
+    background: alpha(@fg, 0.12);
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @dim;
+}
+#battery.warning.discharging {
+    background: @warn;
     color: @bg0;
-    transition: all 0.2s ease;
+}
+#battery.critical.discharging {
+    background: @alert;
+    color: @bg0;
+}
+
+#pulseaudio-slider {
+    padding: 0 8px 0 14px;
+}
+#pulseaudio-slider trough {
+    min-width: 96px;
+    min-height: 6px;
+    border-radius: 3px;
+    background: alpha(@fg, 0.2);
+}
+#pulseaudio-slider highlight {
+    min-height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, @accent_a, @accent_b);
+}
+#pulseaudio-slider slider {
+    min-width: 14px;
+    min-height: 14px;
+    margin: -4px 0;
+    border-radius: 7px;
+    background: @fg;
 }

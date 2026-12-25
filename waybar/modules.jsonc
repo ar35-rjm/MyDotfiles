@@ -1,0 +1,175 @@
+{
+    // How the modules behave in the full, simple and smooth layouts. Each layout lists the modules it
+    // uses and sets how they look; anything a layout sets wins over the value here.
+    //
+    // The sway/* and hyprland/* twins go side by side in a layout: Waybar skips the pair that does
+    // not match the running compositor.
+
+    // --- Workspaces and windows ---
+    "sway/workspaces": {
+        "format": "{name}",
+        "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [] }
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "persistent-workspaces": { "*": [1, 2, 3, 4, 5], "HDMI-A-1": [1] },
+        "tooltip": false,
+        "on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm-1' })\"",
+        "on-scroll-down": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm+1' })\""
+    },
+    "sway/mode": {
+        "format": "<span size='115%'>󰌌</span> {}"
+    },
+    "sway/window": {
+        "format": "{title}",
+        "icon": true,
+        "icon-size": 16,
+        "max-length": 40,
+        "rewrite": { "(.*)@(.*):~": "> $1" }
+    },
+    "hyprland/window": {
+        "format": "{title}",
+        "icon": true,
+        "icon-size": 16,
+        "max-length": 40,
+        "rewrite": { "(.*)@(.*):~": "> $1" }
+    },
+
+    // --- Clock ---
+    // The calendar uses weight and transparency instead of fixed colors, so it stays readable in
+    // light color schemes too.
+    "clock": {
+        "interval": 60,
+        "format": "{:%H:%M}",
+        "tooltip-format": "<span face='JetBrainsMono Nerd Font Mono'>{calendar}</span>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "months": "<b>{}</b>",
+                "weekdays": "<span alpha='80%'>{}</span>",
+                "weeks": "<span alpha='65%'>{}</span>",
+                "today": "<b><u>{}</u></b>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // --- Sound ---
+    "pulseaudio": {
+        "format": "<span size='115%'>{icon}</span> {volume}%",
+        "format-muted": "<span size='115%'>󰖁</span> {volume}%",
+        "format-icons": {
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "hands-free": "󰋎",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "{desc}: {volume}%",
+        "scroll-step": 5,
+        "max-volume": 120,
+        "on-click": "pavucontrol"
+    },
+
+    // --- Connections ---
+    // No "interface" here: Waybar then follows whichever one is online, cable or Wi-Fi.
+    "network": {
+        "format-wifi": "<span size='115%'>{icon}</span> {essid}",
+        "format-ethernet": "<span size='115%'>󰈀</span> {ifname}",
+        "format-linked": "<span size='115%'>󰈀</span> {ifname}",
+        "format-disconnected": "<span size='115%'>󰤭</span> Offline",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "tooltip-format-disconnected": "Not connected",
+        "max-length": 18,
+        "on-click": "nm-connection-editor"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)",
+        "on-click": "blueman-manager"
+    },
+
+    // --- System load ---
+    "cpu": {
+        "interval": 2,
+        "format": "<span size='115%'>󰍛</span> {usage:2}%",
+        "states": { "warning": 60, "critical": 85 },
+        "on-click": "kitty --class floating_btop -e btop"
+    },
+    "memory": {
+        "interval": 10,
+        "format": "<span size='115%'></span> {percentage}%",
+        "tooltip-format": "RAM {used:0.1f} of {total:0.1f} GiB\nSwap {swapUsed:0.1f} of {swapTotal:0.1f} GiB",
+        "states": { "warning": 70, "critical": 90 },
+        "on-click": "kitty --class floating_btop -e btop"
+    },
+
+    // --- Battery ---
+    "battery": {
+        "interval": 30,
+        "format": "<span size='115%'>{icon}</span> {capacity}%",
+        "format-icons": {
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        },
+        "tooltip-format": "{capacity}%\n{timeTo}",
+        "states": { "warning": 30, "critical": 15 },
+        "events": {
+            "on-discharging-warning": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Low Battery'",
+            "on-discharging-critical": "notify-send -u critical -h string:x-canonical-private-synchronous:battery 'Battery' 'Very Low Battery'",
+            "on-charging-100": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Battery Full!'",
+            "on-charging": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Battery Charging'"
+        },
+        "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+        "on-scroll-down": "brightnessctl -e4 -n2 set 5%-"
+    },
+
+    // --- Buttons ---
+    "custom/launcher": {
+        "format": "",
+        "tooltip-format": "Launch an application",
+        "on-click": "~/.config/rofi/launchers/type-1/launcher.sh"
+    },
+    "custom/notification": {
+        "format": "{icon}",
+        "format-icons": {
+            "none": "󰂜",
+            "notification": "󱅫",
+            "dnd-none": "󰪓",
+            "dnd-notification": "󰂠",
+            "inhibited-none": "󰪑",
+            "inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰪑",
+            "dnd-inhibited-notification": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+    "custom/powermenu": {
+        "format": "󰐥",
+        "tooltip-format": "Power Menu",
+        "on-click": "~/.config/rofi/powermenu/type-1/powermenu.sh"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10,
+        "icons": { "blueman": "bluetooth" }
+    }
+}
