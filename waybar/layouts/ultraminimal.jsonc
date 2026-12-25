@@ -11,6 +11,7 @@
         "clock",
         "cava",
         "sway/workspaces",
+        "hyprland/workspaces",
         "pulseaudio",
         // "network",
         "tray",
@@ -45,8 +46,8 @@
                 1
             ]
         },
-        "on-scroll-up": "hyprctl dispatch workspace m-1",
-        "on-scroll-down": "hyprctl dispatch workspace m+1"
+        "on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm-1' })\"",
+        "on-scroll-down": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm+1' })\""
     },
     "pulseaudio": {
         "format": "{icon}",
@@ -67,7 +68,6 @@
         "max-volume": 200
     },
     "network": {
-        "interface": "wlan0",
         "format": "{ifname}",
         "format-wifi": "",
         "format-ethernet": "",
@@ -86,7 +86,7 @@
         },
         "format-icons": {
             "full": "",
-            "charging": "",
+            "charging": "",
             "default": [
                 "",
                 "",
@@ -96,10 +96,10 @@
             ]
         },
         "events": {
-            "on-discharging-warning": "notify-send -u normal 'Battery' 'Low Battery'",
-            "on-discharging-critical": "notify-send -u critical 'Battery' 'Very Low Battery'",
-            "on-charging-100": "notify-send -u normal 'Battery' 'Battery Full!'",
-            "on-charging": "notify-send -u normal 'Battery' 'Battery Charging'"
+            "on-discharging-warning": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Low Battery'",
+            "on-discharging-critical": "notify-send -u critical -h string:x-canonical-private-synchronous:battery 'Battery' 'Very Low Battery'",
+            "on-charging-100": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Battery Full!'",
+            "on-charging": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Battery Charging'"
         },
         "format": "{icon}",
         "tooltip-format-discharging": "{capacity}% \n{time} left",

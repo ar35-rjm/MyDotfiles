@@ -58,12 +58,12 @@ window#waybar {
 }
 
 tooltip {
-    background: rgba(0, 0, 0, 0.639);
+    background: alpha(@bg0, 0.9);
     border: 1px solid @bg3;
     border-radius: 12px;
 }
 
-toolip label {
+tooltip label {
     color: @fg;
     padding: 6px;
 }
@@ -72,6 +72,7 @@ toolip label {
 #custom-launcher,
 #workspaces,
 #window,
+#mode,
 #clock,
 #pulseaudio,
 #network,
@@ -111,7 +112,7 @@ toolip label {
 
 #custom-launcher {
     color: @grey2;
-    background: @bg;
+    background: @bg0;
     padding: 0 6px;
     min-width: 20px;
     transition: all .5s ease-in-out;
@@ -135,7 +136,8 @@ toolip label {
     animation: blinkWorkspace .5s steps(12) infinite alternate;
 }
 
-#workspaces button.active {
+#workspaces button.active,
+#workspaces button.focused {
     background: linear-gradient(30deg, @blue 0%, @bg0 100%);
     font-size: 17px;
     color: @bg0;
@@ -188,7 +190,7 @@ toolip label {
 }
 
 #bluetooth.disabled {
-    color: @gray2;
+    color: @grey2;
 }
 
 #bluetooth.on {

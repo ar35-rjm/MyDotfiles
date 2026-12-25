@@ -23,7 +23,7 @@ tooltip {
     border-radius: 12px;
 }
 
-toolip label {
+tooltip label {
     color: @fg;
     padding: 6px;
 }
@@ -59,7 +59,8 @@ toolip label {
     border: none;
 }
 
-#workspaces button.active {
+#workspaces button.active,
+#workspaces button.focused {
     background-color: @blue;
     transition: all .3s ease-in-out;
 }
@@ -84,6 +85,7 @@ toolip label {
 #cpu,
 #memory,
 #window,
+#mode,
 #bluetooth,
 #tray,
 #cava {

@@ -84,8 +84,8 @@
       "*": [1, 2, 3, 4, 5],
       "HDMI-A-1": [1]
     },
-    "on-scroll-up": "hyprctl dispatch workspace m-1",
-    "on-scroll-down": "hyprctl dispatch workspace m+1"
+    "on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm-1' })\"",
+    "on-scroll-down": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm+1' })\""
   },
   "sway/workspaces": {
     "format": "{name}",
@@ -109,7 +109,6 @@
     "max-volume": 200
   },
   "network": {
-    "interface": "wlan0",
     "format": "{icon}",
     "format-wifi": ":{bandwidthUpBytes:>1}|:{bandwidthDownBytes:>2}",
     "format-ethernet": "",
@@ -121,7 +120,7 @@
     "tooltip-format-disconnected": "Disconnected",
     "tooltip-format-alt": "{essid} ({signalStrength}%)",
     "max-length": 50,
-    "format-icon": {
+    "format-icons": {
       "default": ["󰤨", "󰤥", "󰤢", "󰤟", "󰤯"]
     }
   },
@@ -155,14 +154,14 @@
     },
     "format-icons": ["", "", "", "", ""],
     "events": {
-      "on-discharging-warning": "notify-send -u normal 'Battery' 'Low Battery'",
-      "on-discharging-critical": "notify-send -u critical 'Battery' 'Very Low Battery'",
-      "on-charging-100": "notify-send -u normal 'Battery' 'Battery Full!'",
-      "on-charging": "notify-send -u normal 'Battery' 'Battery Charging'"
+      "on-discharging-warning": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Low Battery'",
+      "on-discharging-critical": "notify-send -u critical -h string:x-canonical-private-synchronous:battery 'Battery' 'Very Low Battery'",
+      "on-charging-100": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Battery Full!'",
+      "on-charging": "notify-send -u normal -h string:x-canonical-private-synchronous:battery 'Battery' 'Battery Charging'"
       //"on-discharging":"notify-send -u normal 'Battery' 'Battery Discharging'"
     },
     "format": "{icon}",
-    "format-charging": "{icon} ",
+    "format-charging": "{icon} ",
     "format-full": "",
     "tooltip-format-discharging": "{capacity}% \n{time} left",
     "tooltip-format-charging": "{capacity}% \n{time} until full",
