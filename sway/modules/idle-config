@@ -1,13 +1,13 @@
 ### Idle configuration
 #
-# Example configuration:
+# Dims the screen after 480 seconds without input, locks it after 1000 and turns the displays off
+# after 6000. Also locks before the computer goes to sleep.
+#
+# swayidle waits for each command to end, so hyprlock has to run in the background: otherwise nothing
+# else would happen until you unlock. Before sleep it gets 4 seconds to cover the screen.
 #
 exec swayidle -w \
-         timeout 1000 'pidof hyprlock || hyprlock' \
-         before-sleep 'loginctl lock-session' \
+         timeout 1000 'pidof hyprlock || hyprlock &' \
+         before-sleep 'pidof hyprlock || { hyprlock & sleep 4; }' \
          timeout 6000 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         timeout 480 '~/.config/usefullScripts/brigthnesDown.sh' resume '~/.config/usefullScripts/brigthnesUp.sh' \
-#
-# This will lock your screen after 300 seconds of inactivity, then turn off
-# your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sleep.
+         timeout 480 '~/.config/usefullScripts/brigthnesDown.sh' resume '~/.config/usefullScripts/brigthnesUp.sh'

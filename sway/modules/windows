@@ -1,0 +1,4 @@
+### Window rules
+
+# btop, opened from the bar or the notification panel
+for_window [app_id="floating_btop"] floating enable, resize set width 1000 height 600, move position center
