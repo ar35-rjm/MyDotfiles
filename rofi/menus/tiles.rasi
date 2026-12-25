@@ -1,0 +1,30 @@
+/**
+ * Grid of 16:9 image tiles with a caption.
+ *
+ * pick_tiles in themes/theme.sh passes in the tile size, the grid size and the window width, so
+ * the window fits however many tiles there are. rofi only knows square icons: the negative
+ * margin it sets on `thumb` trims the empty bands above and below a 16:9 image.
+ **/
+
+configuration {
+    show-icons:          true;
+}
+
+@import "shared.rasi"
+
+listview {
+    spacing:             12px;
+}
+element {
+    padding:             8px;
+    spacing:             8px;
+    orientation:         vertical;
+    children:            [ "thumb", "element-text" ];
+}
+thumb {
+    expand:              false;
+    children:            [ "element-icon" ];
+}
+element-text {
+    horizontal-align:    0.5;
+}

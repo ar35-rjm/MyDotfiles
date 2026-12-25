@@ -10,21 +10,21 @@
 ## style-1   style-2   style-3   style-4   style-5
 
 # Current Theme
-dir="$HOME/.config/rofi/powermenu/type-1"
-theme='style-1'
+dir="$HOME/.config/rofi/menus"
+theme='power'
 
 # CMDs
 uptime="`uptime -p | sed -e 's/up //g'`"
-host=`hostname`
+host=`uname -n`
 
 # Options
-shutdown=' Shutdown'
-reboot=' Reboot'
-lock=' Lock'
-suspend=' Suspend'
-logout=' Logout'
-yes=' Yes'
-no=' No'
+shutdown='  Shutdown'
+reboot='  Reboot'
+lock='  Lock'
+suspend='  Suspend'
+logout='  Logout'
+yes='  Yes'
+no='  No'
 
 # Rofi CMD
 rofi_cmd() {
@@ -70,7 +70,13 @@ run_cmd() {
 			amixer set Master mute
 			systemctl suspend
 		elif [[ $1 == '--logout' ]]; then
-			if [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
+			# XDG_CURRENT_DESKTOP is also set when swaync opens this menu, DESKTOP_SESSION is not
+			if [[ "$XDG_CURRENT_DESKTOP" == sway* ]]; then
+				swaymsg exit
+			elif [[ "$XDG_CURRENT_DESKTOP" == Hyprland* ]]; then
+				# Same as the exit key in hypr/hyprland/binds.lua
+				if command -v hyprshutdown > /dev/null; then hyprshutdown; else hyprctl dispatch 'hl.dsp.exit()'; fi
+			elif [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
 				openbox --exit
 			elif [[ "$DESKTOP_SESSION" == 'bspwm' ]]; then
 				bspc quit
@@ -95,7 +101,9 @@ case ${chosen} in
 		run_cmd --reboot
         ;;
     $lock)
-		if [[ -x '/usr/bin/betterlockscreen' ]]; then
+		if [[ -x '/usr/bin/hyprlock' ]]; then
+			pidof hyprlock > /dev/null || hyprlock
+		elif [[ -x '/usr/bin/betterlockscreen' ]]; then
 			betterlockscreen -l
 		elif [[ -x '/usr/bin/i3lock' ]]; then
 			i3lock

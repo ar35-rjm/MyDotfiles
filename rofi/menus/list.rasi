@@ -1,0 +1,13 @@
+/** Plain text list. The window is only as tall as its entries. **/
+
+configuration {
+    show-icons:          false;
+}
+
+@import "shared.rasi"
+
+listview {
+    lines:               10;
+    spacing:             4px;
+    fixed-height:        false;
+}

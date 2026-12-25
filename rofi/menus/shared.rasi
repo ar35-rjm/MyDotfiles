@@ -1,0 +1,79 @@
+/**
+ * Shared look for the menus in this folder. Colors follow the active color scheme.
+ *
+ * Text always sits on @background. In some schemes (solarizedDark, for one) @background-alt is
+ * too light to read on, so only outlines and the scrollbar track use it.
+ **/
+
+@import "~/.config/theme/current/rofi/colors.rasi"
+
+* {
+    font:                "JetBrainsMono Nerd Font Propo Medium 10";
+    background-color:    transparent;
+    text-color:          @foreground;
+    border-color:        @background-alt;
+}
+
+window {
+    width:               420px;
+    border:              2px solid;
+    border-radius:       14px;
+    background-color:    @background;
+}
+mainbox {
+    padding:             20px;
+    spacing:             16px;
+    children:            [ "inputbar", "listview" ];
+}
+
+inputbar {
+    padding:             10px 14px;
+    spacing:             14px;
+    border:              2px solid;
+    border-radius:       10px;
+    children:            [ "prompt", "entry" ];
+}
+prompt {
+    font:                "JetBrainsMono Nerd Font Propo Bold 10";
+}
+entry {
+    cursor:              text;
+    cursor-color:        @selected;
+    placeholder:         "<span fgalpha='55%'>Search</span>";
+    placeholder-markup:  true;
+}
+
+listview {
+    cycle:               true;
+    flow:                horizontal;
+    spacing:             8px;
+    scrollbar:           false;
+}
+scrollbar {
+    handle-width:        4px;
+    handle-color:        @selected;
+    border-radius:       2px;
+    background-color:    @background-alt;
+}
+element {
+    padding:             10px 14px;
+    spacing:             10px;
+    border:              2px solid;
+    border-color:        transparent;
+    border-radius:       10px;
+    cursor:              pointer;
+}
+element selected {
+    border-color:        @selected;
+}
+element-icon, element-text {
+    cursor:              inherit;
+}
+element-text {
+    vertical-align:      0.5;
+    highlight:           bold;
+}
+
+error-message {
+    padding:             20px;
+}

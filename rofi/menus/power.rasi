@@ -1,0 +1,28 @@
+/** Power menu: host name and uptime, then the actions. **/
+
+configuration {
+    show-icons:          false;
+}
+
+@import "shared.rasi"
+
+window {
+    width:               320px;
+}
+mainbox {
+    children:            [ "header", "listview" ];
+}
+header {
+    expand:              false;
+    padding:             0px 16px;
+    spacing:             4px;
+    children:            [ "prompt", "message" ];
+}
+listview {
+    lines:               5;
+    spacing:             4px;
+}
+element-text {
+    /* Not the Propo variant: here every icon has the same width, so the labels line up. */
+    font:                "JetBrainsMono Nerd Font Medium 10";
+}

@@ -9,8 +9,10 @@ LAYOUTS="$CFG/waybar/layouts"
 STYLES="$CFG/waybar/styles"
 LINKS=("$CFG/theme/current" "$CFG/waybar/current.jsonc" "$CFG/waybar/current.css")
 DEFAULTS="$CFG/themes/defaults"
-ROFI_LIST="$CFG/rofi/launchers/type-1/style-1.rasi"
-ROFI_WALL="$CFG/rofi/launchers/type-3/style-6.rasi"
+PALETTES="$CFG/themes/palettes"
+THUMBNAILER="$CFG/themes/thumbnail.sh"
+ROFI_LIST="$CFG/rofi/menus/list.rasi"
+ROFI_TILES="$CFG/rofi/menus/tiles.rasi"
 
 default_value() {
     local line
@@ -57,10 +59,45 @@ ensure_pointers() {
     fi
 }
 
+# -theme, not -config: -config layers the file over rofi's built-in light theme, which shows
+# through wherever the file leaves something unset.
 pick() {
-    local config="$1" prompt="$2" choice
+    local theme="$1" prompt="$2" choice
     shift 2
-    choice="$(printf '%s\n' "$@" | rofi -dmenu -i -p "$prompt" -config "$config")" || return 0
+    choice="$(printf '%s\n' "$@" | rofi -dmenu -i -p "$prompt" -theme "$theme")" || return 0
+    printf '%s' "$choice"
+}
+
+# Print one row for pick_tiles: the value to return, its caption, and what to draw (a palette
+# file, a wallpaper, or both; see thumbnail.sh). rofi caches tiles by this string, so it carries
+# the modification times: an edited palette or a replaced wallpaper gets a fresh tile.
+tile_row() {
+    local value="$1" caption="$2" palette="$3" wallpaper="$4" stamp
+    stamp="$(stat -Lc %Y "$THUMBNAILER" ${palette:+"$palette"} ${wallpaper:+"$wallpaper"})"
+    printf '%s\0display\x1f%s\x1ficon\x1fthumbnail://%s:%s:%s\n' \
+        "$value" "$caption" "${stamp//$'\n'/-}" "$palette" "$wallpaper"
+}
+
+# Like pick, but shows the tile_row rows on stdin as an image grid. The window shrinks to fit
+# when there are few tiles. Tile widths must be multiples of 32 to divide evenly into 16:9.
+# Usage: ... | pick_tiles <prompt> <tile width> <max columns> <max lines> <number of tiles>
+pick_tiles() {
+    local prompt="$1" tile="$2" columns="$3" lines="$4" count="$5" width scrollbar=false choice
+    ((count >= columns)) || columns=$count
+    # 32px per column is the tile's padding, border and gap; the other 32px frame the grid.
+    width=$((columns * (tile + 32) + 32))
+    if ((count > columns * lines)); then
+        scrollbar=true
+        width=$((width + 16))
+    else
+        lines=$(((count + columns - 1) / columns))
+    fi
+    command -v magick >/dev/null 2>&1 || warn "ImageMagick not found; tiles have no images"
+    choice="$(rofi -dmenu -i -no-custom -p "$prompt" -theme "$ROFI_TILES" \
+        -theme-str "window { width: ${width}px; }" \
+        -theme-str "listview { columns: $columns; lines: $lines; scrollbar: $scrollbar; }" \
+        -theme-str "element-icon { size: ${tile}px; } thumb { margin: -$((tile * 7 / 32))px 0px; }" \
+        -preview-cmd "\"$THUMBNAILER\" \"{input}\" \"{output}\"")" || return 0
     printf '%s' "$choice"
 }
 
@@ -95,13 +132,13 @@ collect_wallpapers() {
     done
 }
 
-# Apply a random wallpaper from a theme's own wallpapers only.
+# Apply a theme's first wallpaper, the one shown on its tile in the color scheme picker.
 # Themes without wallpapers keep whatever is currently displayed.
-random_wallpaper_for() {
+first_wallpaper_for() {
     local theme="$1" file
     collect_wallpapers "$THEMES/$theme/wallpapers"
     ((${#WALL_FILES[@]})) || return 0
-    file="${WALL_FILES[RANDOM % ${#WALL_FILES[@]}]}"
+    file="${WALL_FILES[0]}"
 
     if ! command -v awww >/dev/null 2>&1; then
         warn "awww not found; wallpaper not changed"
@@ -121,6 +158,25 @@ random_wallpaper_for() {
     fi
 }
 
+# One pick_tiles row per color scheme, showing its first wallpaper. catppuccinMocha is captioned
+# "Catppuccin Mocha", and the current scheme gets a check mark.
+color_rows() {
+    local current name caption palette wallpaper
+    current="$(current_theme)"
+    for name in "$@"; do
+        caption="${name^}"
+        while [[ "$caption" =~ ^(.*[[:lower:]])([[:upper:][:digit:]].*)$ ]]; do
+            caption="${BASH_REMATCH[1]} ${BASH_REMATCH[2]}"
+        done
+        [[ "$name" != "$current" ]] || caption="✓ $caption"
+        palette="$PALETTES/$name.pal"
+        [[ -f "$palette" ]] || palette=""
+        collect_wallpapers "$THEMES/$name/wallpapers"
+        wallpaper="${WALL_FILES[0]:-}"
+        tile_row "$name" "$caption" "$palette" "${wallpaper:+$WALL_DIR/$wallpaper}"
+    done
+}
+
 cmd_init() {
     ensure_pointers
     printf 'color scheme: %s\nwaybar layout: %s\n' "$(current_theme)" "$(current_layout)"
@@ -135,7 +191,7 @@ cmd_colors() {
         for d in "$THEMES"/*/; do
             [[ -d "$d" ]] && names+=("$(basename "$d")")
         done
-        choice="$(pick "$ROFI_LIST" "Color Scheme" "${names[@]}")"
+        choice="$(color_rows "${names[@]}" | pick_tiles "Color Scheme" 224 4 3 "${#names[@]}")"
     fi
     [[ -n "$choice" ]] || return 0
     if [[ ! -d "$THEMES/$choice" ]]; then
@@ -144,7 +200,7 @@ cmd_colors() {
     fi
     ln -sfn "../themes/colorSchemes/$choice" "${LINKS[0]}"
     printf '%s\n' "$choice" > "$CFG/theme/lastColorScheme"
-    if ! random_wallpaper_for "$choice"; then
+    if ! first_wallpaper_for "$choice"; then
         printf 'theme.sh: continuing without wallpaper change\n' >&2
     fi
     # bat caches its themes, so refresh the cache after the pointer changes.
@@ -155,13 +211,13 @@ cmd_colors() {
     if [[ "$XDG_CURRENT_DESKTOP" == *"sway"* ]]; then
 	    swaymsg reload
     fi
-    notify-send "Theme" "Color scheme: $choice" >/dev/null 2>&1 || true
+    notify-send --transient "Theme" "Color scheme: $choice" >/dev/null 2>&1 || true
     printf 'color scheme: %s\n' "$choice"
 }
 
 cmd_wallpaper() {
     ensure_pointers
-    local theme choice
+    local theme choice f
     theme="$(current_theme)"
     collect_wallpapers "$THEMES/$theme/wallpapers"
     if ((${#WALL_FILES[@]} == 0)) && [[ -d "$THEMES/.wallpapers" ]]; then
@@ -171,7 +227,8 @@ cmd_wallpaper() {
         warn "No wallpapers found for '$theme'"
         return 0
     fi
-    choice="$(pick "$ROFI_WALL" "Wallpaper" "${WALL_FILES[@]}")"
+    choice="$(for f in "${WALL_FILES[@]}"; do tile_row "$f" "${f%.*}" "" "$WALL_DIR/$f"; done |
+        pick_tiles "Wallpaper" 320 3 2 "${#WALL_FILES[@]}")"
     [[ -n "$choice" ]] || return 0
     awww img "$WALL_DIR/$choice" --transition-type random --transition-fps 100
 }
@@ -200,7 +257,7 @@ cmd_layout() {
     ln -sfn "styles/$choice.jsonc.css" "${LINKS[2]}"
     printf '%s\n' "$choice" > "$CFG/theme/lastLayout"
     reload_all
-    notify-send "Waybar" "Layout: $choice" >/dev/null 2>&1 || true
+    notify-send --transient "Waybar" "Layout: $choice" >/dev/null 2>&1 || true
     printf 'waybar layout: %s\n' "$choice"
 }
 
