@@ -129,3 +129,12 @@ hl.window_rule({
     size = {800, 650},
     move = {"(monitor_w - window_x) / 2","(monitor_h - window_y) / 2"}
 })
+
+-- The notification panel covers the whole screen, so that a click next to it closes it.
+-- Without a fixed side it would slide in from the top or the bottom.
+hl.layer_rule({
+    name = "swaync-from-right",
+    match = {namespace = "^swaync-control-center$"},
+
+    animation = "slide right"
+})

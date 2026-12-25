@@ -1,343 +1,390 @@
-@import "themes/colors.dark.css";
+/* Same look as the rofi menus and the Waybar layouts, in the colors of the active scheme.
+ *
+ * Text is always @fg on @bg0 (or @bg0 on a solid shape), the pairs that stay readable in every
+ * color scheme. Accent colors are too faint for text in some schemes, so they only fill shapes. */
+@import "../theme/current/waybar/colors.css";
+
+@define-color accent mix(@blue, @fg, 0.35);
+@define-color alert mix(@red, @fg, 0.45);
+@define-color dim alpha(@fg, 0.65);
+@define-color line alpha(@fg, 0.16);
+@define-color hover alpha(@fg, 0.1);
 
 * {
-	font-family: "CaskaydiaCove Nerd Font Propo";
-	font-weight: 700;
-	all: unset;
-
-	/* Global style variables */
-	--border-radius: 16px;
-	--border-radius-s: 8px;
-	--border-radius-xl: 18px;
-
-	/* Shadows: set to none to disable */
-	--shadow: 2px 4px 10px rgba(0,0,0,0.15);
+    all: unset;
 }
 
-.notification {
-	padding: 5px;
+.control-center,
+.floating-notifications {
+    font: 500 13px "Adwaita Sans", "JetBrainsMono Nerd Font Propo";
+    color: @fg;
 }
 
-.notification-background {
-	background: @notification-bg;
-	border-radius: var(--border-radius);
-	margin: 8px;
-	padding: 0;
-	/* box-shadow: none; */
-	border: 1px solid @border;
+/* Tooltips, and the menu of the reply field. */
+tooltip,
+popover > contents {
+    border: 1px solid @line;
+    border-radius: 8px;
+    background: @bg0;
+    font: 500 13px "Adwaita Sans";
+    color: @fg;
+}
+tooltip {
+    padding: 4px 8px;
+}
+popover > contents {
+    padding: 4px;
+}
+popover modelbutton {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+popover modelbutton:hover,
+popover modelbutton:selected {
+    background: @hover;
+}
+popover modelbutton:disabled {
+    color: @dim;
+}
+popover accelerator {
+    margin-left: 24px;
 }
 
-.notification-background .close-button {
-	margin: 6px;
-	padding: 2px;
-	border-radius: 6px;
-	background: transparent;
-	color: @text;
-}
-
-.notification-background .close-button:hover {
-	background: @hover;
-}
-
-.notification.critical {
-	border: 2px solid @urgent;
-	border-radius: var(--border-radius);
-}
-
-.notification-content {
-	color: @text;
-	margin: 10px;
-	font-weight: 700;
-}
-
-.notification-content .text-box {
-	margin: 0 0 0 15px;
-}
-
-.notification-content .time {
-	padding: 2px;
-	font-size: 0.95rem;
-	font-weight: 800;
-}
-
-.notification-content .summary {
-	font-size: 1rem;
-	font-weight: 800;
-	padding: 2px 0;
-	margin-bottom: 2px;
-}
-
-.notification-content .body {
-	color: @text-alt;
-	font-size: 0.8rem;
-}
-
-.notification-row .inline-reply-entry,
-.notification-row .inline-reply-button {
-	margin: 5px -5px -5px -5px;
-	padding: 10px 15px;
-	border-radius: var(--border-radius);
-	background: @background-alt;
-}
-
-.notification-row .inline-reply-entry {
-	margin-right: 10px;
-}
-
-.notification-row .inline-reply-button:hover {
-	background: @selected;
-}
-
-.notification-alt-actions {
-	padding: 5px 0;
-}
-
-.notification-action {
-	font-weight: 700;
-	border-radius: var(--border-radius);
-	background: @hover;
-	color: @text;
-	margin: 0 5px;
-	padding: 10px 0;
-}
-
-.notification-action:hover,
-.notification-action:active {
-	background: @selected;
-}
-
+/* --- Panel --- */
 .control-center {
-	background: @center-bg;
-	border-radius: var(--border-radius);
-	margin: 5px;
-	padding: 5px 5px 0 5px;
-	border: 1px solid @border;
+    border: 1px solid @line;
+    border-radius: 14px;
+    background: @bg0;
 }
-
-.control-center .notification-background {
-	background: @center-notification-bg;
-	box-shadow: var(--shadow);
-	border: none;
+.widgets {
+    padding: 14px 0 10px;
 }
-
-/* Remove close buttons in notification center */
-.control-center .notification-background .close-button,
-.notification-group-close-button {
-	opacity: 0;
-}
-
-.notification-group {
-	transition: 200ms;
-}
-
-/* Notifications expanded-group extra margin */
-.notification-group:not(.collapsed) {
-	margin: 8px;
-}
-
-.notification-group-headers,
-.notification-group-buttons {
-	color: @text;
-	font-weight: bold;
-	background: @background;
-	border-radius: var(--border-radius);
-	padding: 4px 8px; 
-}
-
-.notification-group-headers > label {
-	margin: 0 3px;
-	font-size: 1rem;
-}
-
-.notification-group-icon {
-	color: @text;
-}
-
-.notification-group-buttons .image-button {
-	background: transparent;
-	color: @text;
-	padding: 4px;
-	border-radius: var(--border-radius);
-}
-
-.notification-group-buttons .image-button:hover {
-	background: @hover;
-}
-
-/* Widgets */
 .widget {
-	margin: 5px;
-	color: @text;
+    margin: 0 16px;
 }
 
-.widget-mpris-album-art {
-	border-radius: var(--border-radius);
-	margin: 6px 4px;
+.widget-title > label {
+    font-size: 17px;
+    font-weight: 700;
+}
+.widget-title > button {
+    padding: 5px 12px;
+    border: 1px solid @line;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 150ms, opacity 150ms;
+}
+.widget-title > button:hover {
+    background: @hover;
+}
+.widget-title > button:disabled {
+    opacity: 0.4;
 }
 
-.widget-mpris-title {
-	font-weight: 700;
-	font-size: 1.2rem;
-	margin: 0 3px;
-}
- 
-.widget-mpris-subtitle {
-	color: @text-alt;
-	font-weight: 700;
-	font-size: 0.9rem;
-	margin: 0 3px;
-}
-
-.mpris-background {
-	border-radius: 14px;
-	margin: 3px;
-}
-
-.widget-mpris {
-	border-radius: var(--border-radius);
-	box-shadow: var(--shadow);
-}
-
-.mpris-overlay {
-	border-radius: var(--border-radius);
-	padding: 10px;
-	background: @background;
-}
-
-/* Control buttons container  */
-.mpris-overlay > box:last-child {
-	border-radius: var(--border-radius-xl);
-	padding: 0 5px;
-	background: alpha(@hover, .6);
-}
-
-/* Control buttons */
-.widget-mpris-player button {
-	padding: 5px;
-	margin: 0 2.5px;
-}
-
-/* Hover for control buttons */
-.widget-mpris-player button:hover {
-	border-radius: var(--border-radius-s);
-	background: @hover;
-}
-
-/* Do not disturb */
 .widget-dnd {
-	padding: 10px 15px; 
-	border-radius: var(--border-radius);
-	background: @background-alt;
-	box-shadow: var(--shadow);
-	color: @text;
+    margin-top: 12px;
+    margin-bottom: 12px;
 }
-
-.widget-dnd > label {
-	font-size: 1rem;
-	font-weight: 700;
+switch {
+    min-width: 38px;
+    min-height: 22px;
+    border-radius: 11px;
+    background: alpha(@fg, 0.25);
+    transition: background-color 150ms;
 }
-
-.widget-dnd switch {
-	background: @hover;
-	border-radius: var(--border-radius-s);
-	box-shadow: none;
-	padding: 2px;
-	transition: 200ms;
+switch > slider {
+    min-width: 16px;
+    min-height: 16px;
+    margin: 3px;
+    border-radius: 8px;
+    background: @fg;
 }
-
-.widget-dnd switch slider {
-	background: @text;
-	border-radius: var(--border-radius-s);
+switch:checked {
+    background: @accent;
 }
-
-.widget-dnd switch:hover,
-.widget-dnd switch:checked {
-	background-color: @selected;
-}
-
-.widget-notifications {
-	margin: 0;
-}
-
-.widget-buttons-grid {
-	border-radius: var(--border-radius);
-	padding: 5px 15px;
-	margin-bottom: 5px;
-	background: @background-alt;
-	box-shadow: var(--shadow);
-}
-
-.widget-buttons-grid button {
-	padding: 10px; 
-	margin: 3px;
-	min-width: 2rem;
-	background: @hover;
-	border-radius: var(--border-radius);
-	transition: 200ms;
-}
-
-.widget-buttons-grid button > label {
-	font-family: "CaskaydiaCove Nerd Font Propo";
-	font-size: 16px;
-	color: @text;
-}
-
-.widget-buttons-grid button:hover {
-	background: @selected;
-}
-
-.widget-buttons-grid button:checked {
-	background-color: @text;
-}
-
-.widget-buttons-grid button:checked > label {
-	color: @background;
+switch:checked > slider {
+    background: @bg0;
 }
 
 .widget-volume,
 .widget-backlight {
-	padding: 8px 14px;
-	margin: 5px 0;
-	border-radius: 12px;
-	color: @text;
-	font-weight: 800;
-	background: @background-alt;
+    margin-top: 4px;
 }
-
 .widget-volume label,
 .widget-backlight label {
-	font-size: 1.1rem;
+    min-width: 20px;
+    margin-right: 10px;
+    font-size: 17px;
+}
+scale {
+    padding: 10px 8px;
+}
+scale > trough {
+    min-height: 6px;
+    border-radius: 3px;
+    background: alpha(@fg, 0.2);
+}
+scale > trough > highlight {
+    min-height: 6px;
+    border-radius: 3px;
+    background: @accent;
+}
+scale > trough > slider {
+    min-width: 16px;
+    min-height: 16px;
+    margin: -5px -8px;
+    border-radius: 8px;
+    background: @fg;
 }
 
-.widget-volume slider,
-.widget-backlight slider {
-	border-radius: 24px;
-	margin: -8px;
-	background: @text;
-	box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15), 0 4px 4px rgba(0, 0, 0, 0.4);
-	opacity: 1;
+.widget-buttons-grid {
+    margin: 8px 12px 0;
+}
+.widget-buttons-grid button {
+    min-width: 98px;
+    margin: 4px;
+    padding: 10px 12px;
+    border: 1px solid @line;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background-color 150ms;
+}
+.widget-buttons-grid button:hover {
+    background: @hover;
+}
+.widget-buttons-grid button:checked {
+    border-color: transparent;
+    background: @accent;
+    color: @bg0;
 }
 
-.widget-volume trough,
-.widget-backlight trough {
-	background: @hover;
-	margin-left: 8px;
-	border-radius: 12px;  
+/* --- Media player --- */
+.widget-mpris {
+    margin-top: 8px;
+}
+.widget-mpris-player {
+    border: 1px solid @line;
+    border-radius: 12px;
+}
+.mpris-background {
+    opacity: 0;
+}
+.mpris-overlay {
+    padding: 12px;
+}
+.widget-mpris-album-art {
+    -gtk-icon-size: 56px;
+    border-radius: 8px;
+}
+.widget-mpris-title {
+    font-size: 14px;
+    font-weight: 700;
+}
+/* Previous and next player, shown when more than one is open. */
+.widget-mpris > box > button {
+    padding: 8px 2px;
+    border-radius: 6px;
+}
+.widget-mpris > box > button:disabled {
+    opacity: 0.4;
+}
+.mpris-overlay button {
+    padding: 7px;
+    border-radius: 15px;
+    transition: background-color 150ms;
+}
+.widget-mpris > box > button:hover,
+.mpris-overlay button:hover {
+    background: @hover;
+}
+.mpris-overlay button:nth-child(3) {
+    background: @fg;
+    color: @bg0;
+}
+.mpris-overlay button:nth-child(3):hover {
+    background: alpha(@fg, 0.8);
 }
 
-.widget-volume highlight,
-.widget-backlight highlight {
-	padding: 3.5px;
-	border-radius: 12px;  
-	background: @text;  
+/* --- Notifications --- */
+.notification {
+    border: 1px solid @line;
+    border-radius: 12px;
+    background: @bg0;
+}
+.floating-notifications .notification-background {
+    padding: 8px 8px 0;
+}
+.control-center .notification-row {
+    padding-bottom: 8px;
+}
+.notification-default-action {
+    padding: 12px;
+    transition: background-color 150ms;
+}
+.notification-default-action:hover {
+    background: alpha(@fg, 0.06);
+}
+.image {
+    margin-right: 12px;
+    border-radius: 8px;
+}
+.app-icon {
+    margin-right: 8px;
+}
+.summary {
+    font-size: 14px;
+    font-weight: 700;
+}
+.time {
+    margin-left: 12px;
+    font-size: 12px;
+}
+.body {
+    margin-top: 2px;
 }
 
-/* Change color for placeholder when no notifications */
+/* A solid bar along the edge, so urgent ones do not rely on color alone. */
+.notification.critical {
+    border-color: @alert;
+    background: image(@alert) no-repeat left / 5px 100% @bg0;
+}
+.notification.critical .notification-default-action {
+    padding-left: 18px;
+}
+
+/* Extras that only some notifications have: picture, progress, reply field, action buttons. */
+.notification-content > picture {
+    margin-top: 10px;
+}
+progressbar {
+    margin-top: 10px;
+}
+progressbar > trough,
+progressbar > trough > progress {
+    min-height: 6px;
+    border-radius: 3px;
+}
+progressbar > trough {
+    background: alpha(@fg, 0.2);
+}
+progressbar > trough > progress {
+    background: @accent;
+}
+.inline-reply {
+    margin-top: 10px;
+}
+.inline-reply-entry {
+    margin-right: 8px;
+    padding: 7px 10px;
+    caret-color: @fg;
+}
+.inline-reply-entry:focus-within {
+    border-color: @fg;
+}
+.inline-reply-entry placeholder {
+    color: @dim;
+}
+.inline-reply-entry selection {
+    background: alpha(@fg, 0.3);
+}
+.inline-reply-button,
+.notification-action > button {
+    padding: 7px 14px;
+    font-weight: 600;
+    transition: background-color 150ms;
+}
+.inline-reply-entry,
+.inline-reply-button,
+.notification-action > button {
+    border: 1px solid @line;
+    border-radius: 8px;
+}
+.inline-reply-button:hover,
+.notification-action > button:hover {
+    background: @hover;
+}
+.inline-reply-button:disabled {
+    opacity: 0.4;
+}
+.notification-alt-actions {
+    padding: 0 8px 8px;
+}
+.notification-action {
+    padding: 0 4px;
+}
+
+/* The close button takes the place of the time while the pointer is over a notification. */
+.notification-background:hover .time {
+    opacity: 0;
+}
+.close-button {
+    margin: 8px;
+    padding: 4px;
+    border-radius: 12px;
+    background: @bg0;
+}
+.close-button:hover {
+    background: @fg;
+    color: @bg0;
+}
+
+/* The one that the keyboard acts on: arrows move, Enter opens, Backspace dismisses. */
+.notification-group:focus .notification {
+    border-color: alpha(@fg, 0.55);
+}
+
+/* An opened stack: app name, then buttons to fold it and to clear it. */
+.notification-group-headers,
+.notification-group-buttons {
+    margin: 4px 8px 8px;
+    font-weight: 700;
+}
+.notification-group-icon {
+    margin-right: 4px;
+    -gtk-icon-size: 18px;
+}
+.notification-group-buttons button {
+    padding: 4px;
+    border-radius: 12px;
+    transition: background-color 150ms;
+}
+.notification-group-buttons button:hover {
+    background: @hover;
+}
+
+/* Only the top one of a stack shows its text. */
+.notification-group.collapsed .notification-row:not(:last-child) .notification-default-action,
+.notification-group.collapsed .notification-row:not(:last-child) .notification-alt-actions {
+    opacity: 0;
+}
+
+/* The scrollbar runs in the gap next to the notifications, not on top of them. */
+.widget-notifications {
+    margin-right: 6px;
+}
+.control-center-list,
 .control-center-list-placeholder {
-	color: @text;
+    margin-right: 10px;
+}
+.widget-notifications scrollbar slider {
+    min-width: 4px;
+    min-height: 32px;
+    border-radius: 2px;
+    background: alpha(@fg, 0.4);
+}
+/* Fades the edge of the list where more notifications can be scrolled to. */
+.widget-notifications undershoot.top {
+    background: linear-gradient(to bottom, @bg0, alpha(@bg0, 0)) no-repeat top / 100% 24px;
+}
+.widget-notifications undershoot.bottom {
+    background: linear-gradient(to top, @bg0, alpha(@bg0, 0)) no-repeat bottom / 100% 24px;
 }
 
-/* Avoid 'annoying' backgroud */
-.blank-window {  
-	background: transparent;  
+.control-center-list-placeholder {
+    padding: 4px 0 20px;
+    color: @dim;
+}
+.control-center-list-placeholder > image {
+    margin: -18px 0;
+    -gtk-icon-transform: scale(0.45);
 }

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Close the panel and start a program: open <command...>
+# The compositor starts it, because anything swaync starts itself is killed when swaync restarts.
+
+swaync-client -cp
+
+case "${XDG_CURRENT_DESKTOP:-}" in
+    sway*)     swaymsg exec -- "$*" ;;
+    Hyprland*) hyprctl eval "hl.exec_cmd('$*')" ;;
+    *)         mmsg dispatch spawn, "$*" ;; # mango
+esac

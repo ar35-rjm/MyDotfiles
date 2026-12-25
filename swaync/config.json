@@ -1,102 +1,108 @@
 {
-    "$schema": "/etc/xdg/swaync/configschema.json",
+    "$schema": "/etc/xdg/swaync/configSchema.json",
     "positionX": "right",
     "positionY": "top",
     "cssPriority": "user",
-    "control-center-width": 450,
-    "fit-to-screen": true,
 
     "control-center-layer": "overlay",
-    "layer-shell-cover-screen": false,
+    "control-center-width": 420,
+    "control-center-height": -1,
+    "control-center-margin-top": 8,
+    "control-center-margin-right": 8,
+    "control-center-margin-bottom": 8,
+    "fit-to-screen": false,
+    "layer-shell-cover-screen": true,
 
-    "notification-window-width": 400,
+    "notification-window-width": 416,
     "notification-icon-size": 40,
-    "notification-body-image-height": 500,
-    "notification-body-image-width": 500,
+    "notification-body-image-height": 200,
+    "notification-body-image-width": 360,
     "notification-inline-replies": true,
     "notification-2fa-action": false,
-  
+
     "timeout": 3,
     "timeout-low": 2,
-    "timeout-critical": 6,
-    
+    "timeout-critical": 0,
+
     "keyboard-shortcuts": true,
     "image-visibility": "when-available",
     "transition-time": 200,
     "hide-on-clear": false,
     "hide-on-action": false,
     "script-fail-notify": true,
+    "text-empty": "No notifications",
 
     "widgets": [
-      "mpris",
-      "dnd",
-      "notifications",
-      "buttons-grid"
+        "title",
+        "dnd",
+        "notifications",
+        "mpris",
+        "volume",
+        "backlight",
+        "buttons-grid"
     ],
-   
+
     "widget-config": {
-        "backlight": {
-            "device": "amdgpu_bl1",
-            "label": "󰃠",
-            "slider": true,
-            "min": 10
-        },
-        "volume": {
-            "device": "default",
-            "label": "",
-            "slider": true
+        "title": {
+            "text": "Notifications",
+            "button-text": "Clear all"
         },
 
         "dnd": {
             "text": "Do not disturb"
         },
 
+        "notifications": {
+            "vexpand": false
+        },
+
         "mpris": {
-            "image-size": 100,
-            "image-radius": 10,
-            "autohide": false,
-            "blacklist": [ "org.mpris.MediaPlayer2.playerctld"]
+            "autohide": true,
+            "blacklist": [ "org.mpris.MediaPlayer2.playerctld" ]
+        },
+
+        "volume": {
+            "label": "󰕾"
+        },
+
+        "backlight": {
+            "label": "󰃠",
+            "device": "intel_backlight",
+            "min": 5
         },
 
         "buttons-grid": {
+            "buttons-per-row": 3,
             "actions": [
                 {
-                    "label": "󰌪",
+                    "label": "󰍭  Mute mic",
                     "type": "toggle",
-                    "command": "$HOME/.local/bin/powerprofile --toggle-quiet",
-                    "update-command": "$HOME/.local/bin/powerprofile --is-quiet"
+                    "command": "$HOME/.config/swaync/scripts/mic $SWAYNC_TOGGLE_STATE",
+                    "update-command": "$HOME/.config/swaync/scripts/mic"
                 },
                 {
-                    "label": "",
+                    "label": "󰅶  Stay awake",
                     "type": "toggle",
-                    "command": "$HOME/.local/bin/caffeine",
-                    "update-command": "$HOME/.local/bin/caffeine --is-running"
+                    "command": "$HOME/.config/swaync/scripts/stay-awake $SWAYNC_TOGGLE_STATE",
+                    "update-command": "$HOME/.config/swaync/scripts/stay-awake"
                 },
                 {
-                    "label": "",
-                    "type": "toggle",
-                    "command": "$HOME/.local/bin/mictoggle --silent",
-                    "update-command": "$HOME/.local/bin/mictoggle --is-muted"
+                    "label": "󰏘  Colors",
+                    "command": "$HOME/.config/swaync/scripts/open $HOME/.config/themes/theme.sh colors"
                 },
                 {
-                    "label": "",
-                    "command": "$HOME/.config/swaync/scripts/btop"
+                    "label": "󰍛  Resources",
+                    "command": "$HOME/.config/swaync/scripts/open kitty --class floating_btop -e btop"
                 },
                 {
-                    "label": "󰃟",
-                    "type": "toggle",
-                    "command": "$HOME/.local/bin/themesw",
-                    "update-command": "[ $($HOME/.local/bin/themesw --current) = light ] && echo true || echo false"
+                    "label": "󰔎  Appearance",
+                    "command": "$HOME/.config/swaync/scripts/open nwg-look"
                 },
                 {
-                    "label": "",
-                    "command": "$HOME/.config/swaync/scripts/nwg-look"
-                },
-                {
-                    "label": "",
-                    "command": "swaync-client -cp ; $HOME/.config/rofi/bin/logout"
+                    "label": "󰐥  Power",
+                    "command": "$HOME/.config/swaync/scripts/open $HOME/.config/rofi/powermenu/type-1/powermenu.sh"
                 }
             ]
         }
     }
-  }
+}

@@ -13,5 +13,9 @@ STYLE="$(readlink -f "$DIR/current.css")"
 LAYOUT="$(readlink -f "$DIR/current.jsonc")"
 waybar -s "$STYLE" -c "$LAYOUT" &
 
-killall -9 swaync 2>/dev/null || true
-swaync &
+# Reload swaync when it runs: a restart would lose the notifications in the panel.
+# If it does not answer, replace it.
+if ! pidof -q swaync || ! timeout 5 swaync-client -R -rs -sw; then
+    killall -9 swaync 2>/dev/null || true
+    swaync &
+fi

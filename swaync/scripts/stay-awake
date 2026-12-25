@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# "Stay awake" button. stay-awake true|false: turn it on or off. stay-awake: print true if on.
+# While it is on, swayidle and hypridle do not dim, lock or turn off the screen.
+
+case "${1:-}" in
+    true)  systemd-run --user --quiet --collect --unit=stay-awake \
+               systemd-inhibit --what=idle --who=swaync --why="Stay awake" sleep infinity ;;
+    false) systemctl --user stop stay-awake ;;
+    *)     systemctl --user is-active --quiet stay-awake && echo true || echo false ;;
+esac
