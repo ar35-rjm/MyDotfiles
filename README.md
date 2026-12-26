@@ -58,7 +58,7 @@ Nothing in the config files is rewritten when you switch. Only three **untracked
 ~/.config/waybar/current.css   -> styles/<layout>.jsonc.css
 ```
 
-All apps import through those pointers (`hyprlock.conf`, `kitty.conf`, Waybar's `styles/colors/colors.css`, Rofi's `menus/shared.rasi` and `shared/colors.rasi`, `sway/modules/style` and `swaync/style.css`). The pointers are gitignored and self-healing: `theme.sh init` recreates them from your last choice, falling back to `themes/defaults`.
+All apps import through those pointers (`hypr/hyprland/style.lua`, `hyprlock.conf`, `kitty.conf`, Waybar's `styles/colors/colors.css`, Rofi's `menus/shared.rasi` and `shared/colors.rasi`, `sway/modules/style` and `swaync/style.css`). The pointers are gitignored and self-healing: `theme.sh init` recreates them from your last choice, falling back to `themes/defaults`.
 
 The old selector scripts (`whatToDo.sh`, `colorSelector.sh`, `wallpaperSelector.sh`, `themeSelector.sh`, `waybarLayoutSelector.sh`) still work as thin wrappers, so existing keybinds keep working.
 
@@ -104,7 +104,3 @@ Each theme has **one source file**: `themes/palettes/<name>.pal`. To add or fix 
 This writes the Hyprland, kitty, Waybar, Rofi and Sway color files into `themes/colorSchemes/<name>/`. There are 32 themes, including `gruvbox`, `nord`, `catppuccinMocha`, `catppuccinLatte`, `catppuccinFrappe`, `tokyoNight`, `tokyoNightStorm`, `rosePine`, `rosePineDawn`, `dracula`, `githubDark`, `ayuDark`, `nightfox`, `zenburn` and `synthwave84`.
 
 Wallpapers live in `themes/colorSchemes/<theme>/wallpapers/`; themes without their own wallpapers fall back to the shared `themes/colorSchemes/.wallpapers/` set. In the color scheme picker, each theme is previewed with its first wallpaper (alphabetically), which is also the one applied when you pick it. Themes without wallpapers show a mock-up in their own colors and leave the current wallpaper alone.
-
-## Notes
-
-- `hypr/hyprland/style.lua` still hardcodes its border-gradient colors; they are not theme-driven.

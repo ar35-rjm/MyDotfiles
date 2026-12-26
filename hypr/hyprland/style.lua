@@ -1,8 +1,6 @@
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
-local color1 = "rgba(33ccffee)"
-local color2 = "rgba(00ff99ee)"
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
@@ -10,11 +8,6 @@ hl.config({
         gaps_out = 5,
 
         border_size = 2,
-
-        col = {
-            active_border   = { colors = {color1, color2}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
-        },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
         resize_on_border = false,
@@ -38,7 +31,7 @@ hl.config({
             enabled      = true,
             range        = 5,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0xee1a1a1a, -- dark in every theme: a themed shadow glows on the light ones
         },
 
         blur = {
@@ -105,5 +98,23 @@ hl.config({
         direction = "down",
 	wrap_focus = true,
 	wrap_swapcol = true
+    },
+})
+
+-- Border colors follow the active theme, through the same pointer as every other app (themes/theme.sh).
+-- Keep this part last: if the pointer is missing, the file stops here and only these colors are lost.
+local colors = require("~/.config/theme/current/hypr/colors")
+
+-- A palette color (named as in themes/palettes/) with its opacity in hex: rgba("blue", "ee")
+local function rgba(name, opacity)
+    return "rgba(" .. colors[name] .. opacity .. ")"
+end
+
+hl.config({
+    general = {
+        col = {
+            active_border   = { colors = {rgba("blue", "ee"), rgba("green", "ee")}, angle = 45 },
+            inactive_border = rgba("grey0", "aa"),
+        },
     },
 })

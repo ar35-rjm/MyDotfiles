@@ -40,7 +40,7 @@ for spec in "${specs[@]}"; do
     dir="$OUT_DIR/$name"
     mkdir -p "$dir/hypr" "$dir/kitty" "$dir/waybar" "$dir/rofi" "$dir/sway" "$dir/bat"
 
-    # Hyprland / hyprlock variables. Greys get an alpha channel, like the original palettes.
+    # hyprlock variables. Greys get an alpha channel, like the original palettes.
     {
         echo "## $name — generated from themes/palettes/$name.pal; do not edit by hand"
         for key in "${KEYS[@]}"; do
@@ -51,6 +51,16 @@ for spec in "${specs[@]}"; do
             fi
         done
     } > "$dir/hypr/colors.conf"
+
+    # Hyprland: a Lua table of plain hex values, so style.lua can add its own opacity.
+    {
+        echo "-- $name — generated from themes/palettes/$name.pal; do not edit by hand"
+        echo 'return {'
+        for key in "${KEYS[@]}"; do
+            printf '    %s = "%s",\n' "$key" "${C[$key]}"
+        done
+        echo '}'
+    } > "$dir/hypr/colors.lua"
 
     # Kitty: 16 ANSI slots derived from the same palette.
     {
