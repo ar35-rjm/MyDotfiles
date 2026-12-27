@@ -5,6 +5,7 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 "$HOME/.config/themes/theme.sh" init >/dev/null
+"$HOME/.config/themes/theme.sh" first-login >/dev/null 2>&1 &
 
 killall -9 waybar 2>/dev/null || true
 # Resolve the symlinks first so @import paths inside the stylesheet remain relative

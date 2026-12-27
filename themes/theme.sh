@@ -159,6 +159,23 @@ first_wallpaper_for() {
     fi
 }
 
+# At the first login awww has no last wallpaper to restore, so show the theme's first one.
+# launch.sh runs this on every start; after that first time it does nothing.
+cmd_first_login() {
+    local cache="${XDG_CACHE_HOME:-$HOME/.cache}" shown=""
+    command -v awww >/dev/null 2>&1 || return 0
+    ! compgen -G "$cache/awww/*/*" >/dev/null || return 0
+    mkdir -p "$cache" # awww does not create it, and then forgets the wallpaper
+
+    # The session is starting awww-daemon at this very moment, and a second one would crash.
+    for _ in {1..20}; do
+        shown="$(awww query 2>/dev/null || true)"
+        [[ -z "$shown" ]] || break
+        sleep 0.25
+    done
+    [[ "$shown" == *image:* ]] || first_wallpaper_for "$(current_theme)"
+}
+
 # One pick_tiles row per color scheme, showing its first wallpaper. catppuccinMocha is captioned
 # "Catppuccin Mocha", and the current scheme gets a check mark.
 color_rows() {
@@ -283,5 +300,6 @@ case "${1:-menu}" in
     wallpaper|wall) shift; cmd_wallpaper "$@" ;;
     layout) shift; cmd_layout "$@" ;;
     status) shift; cmd_status "$@" ;;
+    first-login) cmd_first_login ;;
     menu|*) cmd_menu ;;
 esac
