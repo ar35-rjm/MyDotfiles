@@ -40,7 +40,8 @@ ensure_pointers() {
         layout="${first_layout:-gaming}"
     }
 
-    mkdir -p "$CFG/theme"
+    # installation.sh makes this a link into the clone; create the folder it points to, too.
+    mkdir -p "$(readlink -m "$CFG/theme")"
     if [[ ! -e "${LINKS[0]}" ]]; then
         ln -sfn "../themes/colorSchemes/$theme" "${LINKS[0]}"
     fi

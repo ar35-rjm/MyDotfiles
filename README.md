@@ -31,7 +31,20 @@ cd MyDotfiles
 ./installation.sh
 ```
 
-The installation script backs up any existing config files before replacing them with the ones from this repo, then creates the local theme pointers (see below).
+It works on a fresh Arch install and on top of an existing setup:
+
+- It lists the programs that are missing and, if you agree, installs them with `pacman`.
+- Each config becomes a symlink into this folder, so keep the folder. After a `git pull`, run the script again: it only changes what is new.
+- Whatever was in the way is moved to `~/.config/dotfiles_backup/backup_<date>/`. In `bat`, `lazygit`, `slumber`, `xfce4` and `xsettingsd` only the files from this repo are replaced, and the rest of the folder stays yours.
+- If something fails halfway, everything goes back to how it was.
+
+To undo the last installation and get your files back:
+
+```bash
+./installation.sh --restore
+```
+
+Some settings match my laptop, so change them to match yours: the Portuguese keyboard (`sway/modules/input`, `hypr/hyprland/input.lua`), the monitors (`sway/modules/output`, `hypr/hyprland/monitors.lua`) and the backlight device (`swaync/config.json`).
 
 ## Window managers
 
