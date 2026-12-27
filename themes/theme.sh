@@ -226,7 +226,8 @@ cmd_colors() {
         bat cache --build >/dev/null 2>&1 || warn "bat cache rebuild failed"
     fi
     reload_all
-    if [[ "$XDG_CURRENT_DESKTOP" == *"sway"* ]]; then
+    # Started from a console, Sway leaves XDG_CURRENT_DESKTOP empty.
+    if [[ "${XDG_CURRENT_DESKTOP:-${SWAYSOCK:+sway}}" == *"sway"* ]]; then
 	    swaymsg reload
     fi
     notify-send --transient "Theme" "Color scheme: $choice" >/dev/null 2>&1 || true

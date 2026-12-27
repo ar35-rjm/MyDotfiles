@@ -70,8 +70,9 @@ run_cmd() {
 			amixer set Master mute
 			systemctl suspend
 		elif [[ $1 == '--logout' ]]; then
-			# XDG_CURRENT_DESKTOP is also set when swaync opens this menu, DESKTOP_SESSION is not
-			if [[ "$XDG_CURRENT_DESKTOP" == sway* ]]; then
+			# XDG_CURRENT_DESKTOP is also set when swaync opens this menu, DESKTOP_SESSION is not.
+			# Started from a console, Sway leaves it empty.
+			if [[ "${XDG_CURRENT_DESKTOP:-${SWAYSOCK:+sway}}" == sway* ]]; then
 				swaymsg exit
 			elif [[ "$XDG_CURRENT_DESKTOP" == Hyprland* ]]; then
 				# Same as the exit key in hypr/hyprland/binds.lua

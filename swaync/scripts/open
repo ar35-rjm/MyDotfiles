@@ -4,7 +4,8 @@
 
 swaync-client -cp
 
-case "${XDG_CURRENT_DESKTOP:-}" in
+# Started from a console, Sway leaves XDG_CURRENT_DESKTOP empty.
+case "${XDG_CURRENT_DESKTOP:-${SWAYSOCK:+sway}}" in
     sway*)     swaymsg exec -- "$*" ;;
     Hyprland*) hyprctl eval "hl.exec_cmd('$*')" ;;
     *)         mmsg dispatch spawn, "$*" ;; # mango
