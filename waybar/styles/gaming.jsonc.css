@@ -228,6 +228,11 @@ tooltip label {
     color: @grey1;
 }
 
+#custom-cava {
+    margin: 0 6px;
+    color: @blue;
+}
+
 #memory,
 #cpu {
     transition: all .3s ease-in-out;

@@ -16,7 +16,7 @@
     "sway/window",
     "sway/mode"
   ],
-  "modules-center": ["cpu", "clock", "memory"],
+  "modules-center": ["custom/cava#left", "cpu", "clock", "memory", "custom/cava#right"],
   "modules-right": [
     "tray",
     // "network",
@@ -24,6 +24,16 @@
     "custom/notification",
     "battery"
   ],
+  "custom/cava#left": {
+    "exec": "~/.config/waybar/cava.sh 16 left",
+    "restart-interval": 5,
+    "tooltip": false
+  },
+  "custom/cava#right": {
+    "exec": "~/.config/waybar/cava.sh 16 right",
+    "restart-interval": 5,
+    "tooltip": false
+  },
   "cpu": {
     "interval": 1,
     "format": " {usage}%",

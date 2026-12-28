@@ -91,7 +91,7 @@ All five work on both Sway and Hyprland, and take their colors from the active t
 
 `full`, `simple` and `smooth` share their module settings (`waybar/modules.jsonc`) and base styles (`waybar/styles/shared.css`), so their own files only hold what makes them different.
 
-`full` and `ultraminimal` show audio bars while something plays. They are drawn by `waybar/cava.sh`, which needs the `cava` package.
+`full`, `gaming` and `ultraminimal` show audio bars while something plays. They are drawn by `waybar/cava.sh`, which needs the `cava` package.
 
 ## Notifications
 
