@@ -17,6 +17,7 @@
     ],
     "modules-center": ["clock"],
     "modules-right": [
+        "custom/cava",
         "tray",
         "network",
         "pulseaudio",
@@ -29,6 +30,11 @@
 
     "clock": {
         "format": "<span alpha='80%'>{0:%a %d %b}</span>  {0:%H:%M}"
+    },
+    "custom/cava": {
+        "exec": "~/.config/waybar/cava.sh 16",
+        "restart-interval": 5,
+        "tooltip": false
     },
     "pulseaudio": {
         "states": { "p10": 10, "p20": 20, "p30": 30, "p40": 40, "p50": 50, "p60": 60, "p70": 70, "p80": 80, "p90": 90, "p100": 100 }

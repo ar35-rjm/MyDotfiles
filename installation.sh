@@ -20,7 +20,7 @@ PACKAGES=(
     hyprlock waybar rofi kitty zsh swaync awww
     ttf-jetbrains-mono-nerd adwaita-fonts
     imagemagick libnotify psmisc grim slurp wl-clipboard
-    pulse-native-provider libpulse pavucontrol playerctl brightnessctl
+    pulse-native-provider libpulse pavucontrol playerctl brightnessctl cava
     network-manager-applet blueman btop nwg-look nautilus firefox
 )
 

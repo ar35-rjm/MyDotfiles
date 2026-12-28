@@ -58,6 +58,11 @@ window#waybar {
 }
 
 /* --- Right --- */
+#custom-cava {
+    margin: 0 9px;
+    color: @accent;
+    letter-spacing: 1px;
+}
 #tray {
     margin: 0 9px;
 }
