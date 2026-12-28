@@ -15,9 +15,8 @@
         "sway/window",
         "hyprland/window"
     ],
-    "modules-center": ["clock"],
+    "modules-center": ["custom/cava#left", "clock", "custom/cava#right"],
     "modules-right": [
-        "custom/cava",
         "tray",
         "network",
         "pulseaudio",
@@ -31,8 +30,13 @@
     "clock": {
         "format": "<span alpha='80%'>{0:%a %d %b}</span>  {0:%H:%M}"
     },
-    "custom/cava": {
-        "exec": "~/.config/waybar/cava.sh 16",
+    "custom/cava#left": {
+        "exec": "~/.config/waybar/cava.sh 16 left",
+        "restart-interval": 5,
+        "tooltip": false
+    },
+    "custom/cava#right": {
+        "exec": "~/.config/waybar/cava.sh 16 right",
         "restart-interval": 5,
         "tooltip": false
     },

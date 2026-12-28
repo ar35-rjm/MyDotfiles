@@ -57,12 +57,14 @@ window#waybar {
     margin-left: 14px;
 }
 
-/* --- Right --- */
+/* --- Center: the clock between the two halves of the audio bars --- */
 #custom-cava {
-    margin: 0 9px;
+    margin: 0 14px;
     color: @accent;
     letter-spacing: 1px;
 }
+
+/* --- Right --- */
 #tray {
     margin: 0 9px;
 }
