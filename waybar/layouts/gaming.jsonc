@@ -115,7 +115,7 @@
     },
     "tooltip-format": "{volume}%",
     "scroll-step": 5,
-    "on-click": "pavucontrol",
+    "on-click": "pwvucontrol",
     "max-volume": 200
   },
   "network": {
